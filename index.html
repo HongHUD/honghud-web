@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HongHUD · 洪哥游戏浮层助手</title>
+  <meta name="description" content="HongHUD — Lightweight native in-game visual HUD overlay and build assistant series, starting with HongHUD-D4 for Diablo IV.">
+  <meta property="og:title" content="HongHUD · 洪哥游戏浮层助手">
+  <meta property="og:description" content="轻量原生游戏内视觉配装与浮层助手，纯画面捕获 + 本机离线 OCR，源码公开。">
+  <meta property="og:image" content="https://honghud.app/assets/honghud-preview.png">
+  <meta property="og:url" content="https://honghud.app">
+  <link rel="icon" href="assets/honghud.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/app-black.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="HongHUD">
+        <img class="brand-icon" src="assets/app-black.svg" alt="HongHUD Logo" width="38" height="38">
+        <div class="brand-text">
+          <img class="brand-wordmark" src="assets/wordmark-dark.svg" alt="HongHUD" width="104" height="22">
+          <span class="brand-sub" data-i18n="brandSub">洪哥游戏浮层助手</span>
+        </div>
+      </a>
+      <nav class="nav-actions">
+        <button id="lang-toggle" class="btn-ghost" type="button" aria-label="Switch language">EN</button>
+        <a class="btn-ghost" href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="pill" data-i18n="heroBadge">Windows 原生 · 源码公开 · 免费下载</div>
+        <h1 data-i18n="heroTitle">少切屏，多刷图。</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          洪哥打造的游戏内纯视觉配装与浮层助手。首期推出 <strong>HongHUD-D4</strong>：导入公开配装，游戏内实时高亮装备词条、技能树与巅峰盘路线。纯画面捕获 + 本机离线 OCR，不读内存、不注入进程。
+        </p>
+
+        <div class="cta-row">
+          <a id="download-btn" class="btn-primary" href="https://github.com/HongHUD/HongHUD-D4/releases/latest" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.47 10.78a.75.75 0 0 0 1.06 0l3.75-3.75a.75.75 0 0 0-1.06-1.06L8.75 8.44V1.75a.75.75 0 0 0-1.5 0v6.69L4.78 5.97a.75.75 0 0 0-1.06 1.06l3.75 3.75ZM3.75 13a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Z"/></svg>
+            <span id="download-label" data-i18n="downloadBtn">下载 HongHUD-D4 (Windows x64)</span>
+          </a>
+          <a class="btn-secondary" href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer" data-i18n="sourceBtn">
+            查看 GitHub 源码
+          </a>
+        </div>
+
+        <div class="release-meta">
+          <span id="release-version" data-i18n="releaseChecking">最新版本：获取中…</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span data-i18n="releasePlatform">Windows 10/11 x64（使用系统 WebView2）</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <a href="https://github.com/HongHUD/HongHUD-D4/releases" target="_blank" rel="noopener noreferrer" data-i18n="allReleases">全部版本与 SHA-256</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="featEyebrow">CORE CAPABILITIES</span>
+          <h2 data-i18n="featTitle">为实战刷图设计的原生体验</h2>
+        </div>
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-icon">◇</div>
+            <h3 data-i18n="feat1Title">装备词条秒级高亮</h3>
+            <p data-i18n="feat1Desc">悬停背包或仓库装备，本机离线 OCR 实时识别并高亮命中当前配装的目标词条，支持双卡对比与同部位一键切换。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✧</div>
+            <h3 data-i18n="feat2Title">技能树 &amp; 巅峰盘引导</h3>
+            <p data-i18n="feat2Desc">输入暗黑核公开编号或分享链接即可导入多套变体，切到游戏内技能树与巅峰盘自动标出目标节点、雕文与接门路线。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⬡</div>
+            <h3 data-i18n="feat3Title">极速原生 &amp; 透明可审计</h3>
+            <p data-i18n="feat3Desc">Rust 原生桌面与悬浮层，轻量低占用。源码公开并由 GitHub Actions 云端自动构建发布，仅做视觉捕获，不碰游戏内存。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="quickEyebrow">QUICK START</span>
+          <h2 data-i18n="quickTitle">三步上手 HongHUD-D4</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div>
+              <h3 data-i18n="step1Title">解压并运行</h3>
+              <p data-i18n="step1Desc">从上方下载轻量 ZIP，完整解压后双击 <code>HongHUD-D4.exe</code>，无需安装 Python 或复杂环境。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div>
+              <h3 data-i18n="step2Title">导入公开配装</h3>
+              <p data-i18n="step2Desc">粘贴暗黑核公开分享链接或编号（例如 <code>25BM</code>），选择对应职业与流派变体。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div>
+              <h3 data-i18n="step3Title">切回游戏查看高亮</h3>
+              <p data-i18n="step3Desc">打开背包、技能树或巅峰盘即可查看提示。快捷键：<kbd>Alt</kbd> 切换同部位，<kbd>F8</kbd> 对照，<kbd>F9</kbd> 开关高亮。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="seriesEyebrow">HONGHUD SERIES</span>
+          <h2 data-i18n="seriesTitle">洪哥游戏助手矩阵</h2>
+        </div>
+        <div class="cards-3">
+          <article class="card card-active">
+            <div class="card-top">
+              <span class="badge badge-live" data-i18n="statusLive">已发布</span>
+              <span class="code-tag">HongHUD-D4</span>
+            </div>
+            <h3 data-i18n="gameD4Title">暗黑破坏神 IV</h3>
+            <p data-i18n="gameD4Desc">配装导入、装备词条 OCR 高亮、技能树与巅峰盘路线标记。</p>
+            <a class="card-link" href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer" data-i18n="gameD4Link">前往仓库 →</a>
+          </article>
+          <article class="card card-muted">
+            <div class="card-top">
+              <span class="badge" data-i18n="statusPlanned">规划中</span>
+              <span class="code-tag">HongHUD-D3</span>
+            </div>
+            <h3 data-i18n="gameD3Title">暗黑破坏神 III</h3>
+            <p data-i18n="gameD3Desc">面向暗黑 3 的轻量配装与游戏内视觉辅助工具，敬请期待。</p>
+          </article>
+          <article class="card card-muted">
+            <div class="card-top">
+              <span class="badge" data-i18n="statusFuture">持续扩展</span>
+              <span class="code-tag">HongHUD-Next</span>
+            </div>
+            <h3 data-i18n="gameNextTitle">暗黑 V 及更多游戏</h3>
+            <p data-i18n="gameNextDesc">延续同一套原生架构与视觉标准，逐步覆盖更多热爱的大作。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span>© 2026 HongHUD</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span data-i18n="footerNotice">仅限官方免费渠道发布，未经授权禁止商业倒卖</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/HongHUD/HongHUD-D4/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/HongHUD/HongHUD-D4/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+        <a href="https://github.com/HongHUD/HongHUD-D4/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">Notice</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
