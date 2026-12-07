@@ -488,3 +488,18 @@ kbd {
   .nav-actions { gap: 6px; }
   .btn-ghost { padding-inline: 8px; }
 }
+
+.gallery-link { color: var(--red-soft); text-underline-offset: 4px; }
+#gameplay { scroll-margin-top: 64px; }
+.gameplay-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.gameplay-head p, .gameplay-shot p { color: var(--muted); font-size: 14px; margin: 0; }
+.gameplay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; }
+.gameplay-shot { margin: 0; }
+.gameplay-shot a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); cursor: zoom-in; }
+.gameplay-shot a:hover, .gameplay-shot a:focus-visible { border-color: var(--red-soft); }
+.gameplay-shot img { display: block; width: 100%; height: auto; }
+.gameplay-shot figcaption { padding-top: 10px; }
+.gameplay-shot h3 { margin: 0 0 4px; }
+@media (max-width: 700px) {
+  .gameplay-grid { grid-template-columns: 1fr; gap: 24px; }
+}
