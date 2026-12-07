@@ -9,10 +9,19 @@ const I18N = {
       "洪哥打造的游戏内纯视觉配装与浮层助手。首期推出 <strong>HongHUD-D4</strong>：导入公开配装，游戏内实时高亮装备词条、技能树与巅峰盘路线。纯画面捕获 + 本机离线 OCR，不读内存、不注入进程。",
     downloadBtn: "下载 HongHUD-D4 (Windows x64)",
     sourceBtn: "查看 GitHub 源码",
+    communityTitle: "HongHUD 玩家 QQ 群",
+    groupNumber: "群号",
+    joinQQ: "加入 QQ 群",
+    qrAlt: "QQ 扫码加入 HongHUD 玩家群",
+    showQR: "查看二维码",
+    copyNumber: "复制群号",
+    copied: "群号已复制",
+    copyManually: "群号已选中，请手动复制",
+    releaseNotes: "更新说明",
     releaseChecking: "最新版本：获取中…",
     releaseFallback: "最新版本：前往 GitHub Releases 查看",
     releasePlatform: "Windows 10/11 x64（使用系统 WebView2）",
-    allReleases: "全部版本与 SHA-256",
+    allReleases: "全部版本",
     featEyebrow: "CORE CAPABILITIES",
     featTitle: "为实战刷图设计的原生体验",
     feat1Title: "装备词条秒级高亮",
@@ -60,10 +69,19 @@ const I18N = {
       "Lightweight native in-game visual HUD overlays crafted by Hong. Starting with <strong>HongHUD-D4</strong>: import public Diablo IV builds and highlight gear affixes, skill tree nodes, and paragon paths in real time via screen capture and local OCR—no memory reading, no injection.",
     downloadBtn: "Download HongHUD-D4 (Windows x64)",
     sourceBtn: "View Source on GitHub",
+    communityTitle: "HongHUD QQ Group",
+    groupNumber: "Group ID",
+    joinQQ: "Join QQ group",
+    qrAlt: "Scan with QQ to join the HongHUD group",
+    showQR: "View QR code",
+    copyNumber: "Copy ID",
+    copied: "Group ID copied",
+    copyManually: "Group ID selected. Copy it manually.",
+    releaseNotes: "Release notes",
     releaseChecking: "Latest release: checking…",
     releaseFallback: "Latest release: view on GitHub Releases",
     releasePlatform: "Windows 10/11 x64 (uses built-in WebView2)",
-    allReleases: "All Releases & SHA-256",
+    allReleases: "All releases",
     featEyebrow: "CORE CAPABILITIES",
     featTitle: "Built for Fast, Distraction-Free Gameplay",
     feat1Title: "Instant Gear Affix Highlights",
@@ -112,7 +130,8 @@ let currentLang = (() => {
   return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
 })();
 
-let latestRelease = null;
+// undefined while loading, null if GitHub Releases must be opened directly.
+let latestRelease;
 
 function renderLang() {
   const dict = I18N[currentLang];
@@ -127,6 +146,10 @@ function renderLang() {
     }
   });
 
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    el.alt = dict[el.dataset.i18nAlt];
+  });
+  document.getElementById("copy-result").textContent = "";
   renderReleaseInfo();
 }
 
@@ -137,35 +160,27 @@ function renderReleaseInfo() {
   const downloadLabel = document.getElementById("download-label");
 
   if (!latestRelease) {
-    versionEl.textContent = dict.releaseFallback;
+    versionEl.textContent = latestRelease === undefined ? dict.releaseChecking : dict.releaseFallback;
     return;
   }
 
-  const sizeText = latestRelease.sizeMB ? ` (${latestRelease.sizeMB} MB)` : "";
-  versionEl.textContent = `${dict.versionPrefix}${latestRelease.tag}${sizeText}`;
-  downloadBtn.href = latestRelease.downloadUrl;
-  downloadLabel.textContent =
-    currentLang === "zh"
-      ? `下载 HongHUD-D4 ${latestRelease.tag}`
-      : `Download HongHUD-D4 ${latestRelease.tag}`;
+  const { version, sizeBytes, downloadUrl, checksumUrl, releaseUrl } = latestRelease;
+  versionEl.textContent = `${dict.versionPrefix}${version} · ${(sizeBytes / 1048576).toFixed(1)} MiB`;
+  downloadBtn.href = downloadUrl;
+  downloadLabel.textContent = currentLang === "zh"
+    ? `下载 HongHUD-D4 ${version}` : `Download HongHUD-D4 ${version}`;
+  const notes = document.getElementById("release-notes");
+  const checksum = document.getElementById("release-checksum");
+  notes.href = releaseUrl;
+  checksum.href = checksumUrl;
+  notes.hidden = checksum.hidden = false;
 }
 
 async function fetchLatestRelease() {
   try {
-    const res = await fetch(
-      "https://api.github.com/repos/HongHUD/HongHUD-D4/releases/latest",
-      { headers: { Accept: "application/vnd.github+json" } }
-    );
-    if (!res.ok) throw new Error("No release yet");
-    const data = await res.json();
-    const zipAsset = (data.assets || []).find(
-      (a) => a.name.endsWith(".zip") && !a.name.includes("-offline")
-    );
-    latestRelease = {
-      tag: data.tag_name,
-      downloadUrl: zipAsset ? zipAsset.browser_download_url : data.html_url,
-      sizeMB: zipAsset ? (zipAsset.size / (1024 * 1024)).toFixed(1) : null,
-    };
+    const res = await fetch("/api/releases/latest", { signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error("Release unavailable");
+    latestRelease = await res.json();
   } catch {
     latestRelease = null;
   }
@@ -176,6 +191,24 @@ document.getElementById("lang-toggle").addEventListener("click", () => {
   currentLang = currentLang === "zh" ? "en" : "zh";
   localStorage.setItem("honghud_lang", currentLang);
   renderLang();
+});
+
+const copyButton = document.getElementById("copy-qq");
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  const number = document.getElementById("qq-number");
+  const status = document.getElementById("copy-result");
+  try {
+    await navigator.clipboard.writeText(number.textContent);
+    status.textContent = I18N[currentLang].copied;
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(number);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = I18N[currentLang].copyManually;
+  }
 });
 
 renderLang();

@@ -1,11 +1,13 @@
-# HongHUD Official Website (`honghud.app`)
+# HongHUD Official Website
 
-Static bilingual (简体中文 / English) landing page for the **HongHUD** game HUD suite (`https://honghud.app`).
+Bilingual landing page (简体中文 / English) for the HongHUD game HUD suite at https://honghud.app.
 
-## Deployment (Cloudflare Pages)
+## Cloudflare Pages deployment
 
-- **Repository**: `HongHUD/honghud-web`
-- **Production branch**: `main`
-- **Build command**: *(leave empty — pure static site)*
-- **Build output directory**: `/` (root)
-- **Custom domain**: `honghud.app`
+The production branch is `main` in `HongHUD/honghud-web`. Leave the build command empty and use the repository root as the output directory. Pages serves the static homepage and runs the function in `functions/api/releases/latest.js`.
+
+## Desktop releases
+
+Publish the desktop app through the existing tag workflow in `HongHUD/HongHUD-D4`. The website reads that repository's latest published stable release. It enables direct download when both `HongHUD-D4-<tag>-test-windows-x64.zip` and its matching `.zip.sha256` have finished uploading. No website commit or deployment is required for each release.
+
+`GET /api/releases/latest` returns `version` (Git tag), `publishedAt`, `sizeBytes`, `downloadUrl`, `checksumUrl` and `releaseUrl`. Successful responses can be cached at the edge for five minutes. If GitHub is unavailable or the release is incomplete, the endpoint returns HTTP 503 and the homepage links to GitHub Releases. The same read-only endpoint can be used by desktop clients to check for updates.

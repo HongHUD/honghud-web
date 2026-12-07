@@ -39,29 +39,46 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-inner">
-        <div class="pill" data-i18n="heroBadge">Windows 原生 · 源码公开 · 免费下载</div>
-        <h1 data-i18n="heroTitle">少切屏，多刷图。</h1>
-        <p class="hero-desc" data-i18n="heroDesc">
-          洪哥打造的游戏内纯视觉配装与浮层助手。首期推出 <strong>HongHUD-D4</strong>：导入公开配装，游戏内实时高亮装备词条、技能树与巅峰盘路线。纯画面捕获 + 本机离线 OCR，不读内存、不注入进程。
-        </p>
+        <div class="hero-copy">
+          <div class="pill" data-i18n="heroBadge">Windows 原生 · 源码公开 · 免费下载</div>
+          <h1 data-i18n="heroTitle">少切屏，多刷图。</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            洪哥打造的游戏内纯视觉配装与浮层助手。首期推出 <strong>HongHUD-D4</strong>：导入公开配装，游戏内实时高亮装备词条、技能树与巅峰盘路线。纯画面捕获 + 本机离线 OCR，不读内存、不注入进程。
+          </p>
 
-        <div class="cta-row">
-          <a id="download-btn" class="btn-primary" href="https://github.com/HongHUD/HongHUD-D4/releases/latest" target="_blank" rel="noopener noreferrer">
-            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.47 10.78a.75.75 0 0 0 1.06 0l3.75-3.75a.75.75 0 0 0-1.06-1.06L8.75 8.44V1.75a.75.75 0 0 0-1.5 0v6.69L4.78 5.97a.75.75 0 0 0-1.06 1.06l3.75 3.75ZM3.75 13a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Z"/></svg>
-            <span id="download-label" data-i18n="downloadBtn">下载 HongHUD-D4 (Windows x64)</span>
-          </a>
-          <a class="btn-secondary" href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer" data-i18n="sourceBtn">
-            查看 GitHub 源码
-          </a>
-        </div>
+          <div class="cta-row">
+            <a id="download-btn" class="btn-primary" href="https://github.com/HongHUD/HongHUD-D4/releases/latest" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.47 10.78a.75.75 0 0 0 1.06 0l3.75-3.75a.75.75 0 0 0-1.06-1.06L8.75 8.44V1.75a.75.75 0 0 0-1.5 0v6.69L4.78 5.97a.75.75 0 0 0-1.06 1.06l3.75 3.75ZM3.75 13a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Z"/></svg>
+              <span id="download-label" data-i18n="downloadBtn">下载 HongHUD-D4 (Windows x64)</span>
+            </a>
+            <a class="btn-secondary" href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer" data-i18n="sourceBtn">
+              查看 GitHub 源码
+            </a>
+          </div>
 
-        <div class="release-meta">
-          <span id="release-version" data-i18n="releaseChecking">最新版本：获取中…</span>
-          <span class="dot" aria-hidden="true">·</span>
-          <span data-i18n="releasePlatform">Windows 10/11 x64（使用系统 WebView2）</span>
-          <span class="dot" aria-hidden="true">·</span>
-          <a href="https://github.com/HongHUD/HongHUD-D4/releases" target="_blank" rel="noopener noreferrer" data-i18n="allReleases">全部版本与 SHA-256</a>
+          <div class="release-meta">
+            <span id="release-version" data-i18n="releaseFallback">最新版本见 GitHub Releases</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span data-i18n="releasePlatform">Windows 10/11 x64（使用系统 WebView2）</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <a id="release-notes" hidden target="_blank" rel="noopener noreferrer" data-i18n="releaseNotes">更新说明</a>
+            <a id="release-checksum" hidden target="_blank" rel="noopener noreferrer">SHA-256</a>
+            <a href="https://github.com/HongHUD/HongHUD-D4/releases" target="_blank" rel="noopener noreferrer" data-i18n="allReleases">全部版本</a>
+          </div>
         </div>
+        <aside class="community" aria-labelledby="community-title">
+          <h2 id="community-title" data-i18n="communityTitle">HongHUD 玩家 QQ 群</h2>
+          <a class="community-qr" href="https://qm.qq.com/q/3DO0xL0GYU" target="_blank" rel="noopener noreferrer">
+            <img src="assets/qq-group.webp" width="152" height="152" alt="QQ 扫码加入 HongHUD 玩家群" data-i18n-alt="qrAlt">
+          </a>
+          <div class="community-actions">
+            <p class="group-number"><span data-i18n="groupNumber">群号</span> <strong id="qq-number">1131417519</strong></p>
+            <a class="btn-secondary community-join" href="https://qm.qq.com/q/3DO0xL0GYU" target="_blank" rel="noopener noreferrer" data-i18n="joinQQ">加入 QQ 群</a>
+            <button type="button" id="copy-qq" hidden data-i18n="copyNumber">复制群号</button>
+            <a class="qr-full" href="assets/qq-group.webp" target="_blank" rel="noopener noreferrer" data-i18n="showQR">查看二维码</a>
+            <span id="copy-result" role="status"></span>
+          </div>
+        </aside>
       </div>
     </section>
 
