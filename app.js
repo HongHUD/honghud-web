@@ -19,6 +19,7 @@ const I18N = {
     heroDesc:
       "洪哥打造的游戏内纯视觉配装与浮层助手。首期推出 <strong>HongHUD-D4</strong>：导入公开配装，游戏内实时高亮装备词条、技能树与巅峰盘路线。纯画面捕获 + 本机离线 OCR，不读内存、不注入进程。",
     downloadBtn: "下载 HongHUD-D4 (Windows x64)",
+    quarkDownload: "国内下载（夸克网盘）",
     sourceBtn: "查看 GitHub 源码",
     communityTitle: "HongHUD 玩家 QQ 群",
     groupNumber: "群号",
@@ -90,6 +91,7 @@ const I18N = {
     heroDesc:
       "Lightweight native in-game visual HUD overlays crafted by Hong. Starting with <strong>HongHUD-D4</strong>: import public Diablo IV builds and highlight gear affixes, skill tree nodes, and paragon paths in real time via screen capture and local OCR—no memory reading, no injection.",
     downloadBtn: "Download HongHUD-D4 (Windows x64)",
+    quarkDownload: "Download via Quark Drive (China)",
     sourceBtn: "View Source on GitHub",
     communityTitle: "HongHUD QQ Group",
     groupNumber: "Group ID",
