@@ -1,10 +1,29 @@
 const I18N = {
   zh: {
-    galleryLink: "查看游戏实拍",
+    galleryLink: "查看新版实拍",
+    newTitle: "世界 Boss 提醒",
+    newLead: "不用切出游戏，抬眼就能看到下一场。",
+    newDesc: "加载攻略并开启高亮，倒计时就会显示在小地图时钟下方。开启常驻模式，本场开始时自动切换到下一场。",
+    mini: "常驻倒计时",
+    pulse: "提醒预览",
+    miniAlt: "游戏右上角时钟下方的世界 Boss 倒计时",
+    pulseAlt: "点击预览提醒后，小地图上方出现发光的金色边框",
+    schedule: "查看提醒设置",
+    scheduleDesc: "点击助手顶栏的「世界 Boss」查看四场时间，最多可提前 1 小时提醒。最后一分钟金色边框会呼吸闪烁，提示音可单独开启。",
+    estimate: "按本机时间和常规周期推算，实际场次以游戏地图为准。",
+    deskTitle: "在助手里看攻略",
+    library: "多职业攻略库",
+    libraryDesc: "按职业筛选、搜索或收藏攻略。切换时会恢复上次的方案，装备页可直接勾选核心词条。",
+    warplan: "战争计划",
+    warplanDesc: "九个分支的目标点数一屏查看。选中分支，放大路线，再点节点查看加点上限。",
+    tree: "技能树与技能栏",
+    treeDesc: "点底部技能定位对应分支，拖动或缩放查看目标等级和前置路线。",
+    boards: "巅峰盘全图",
+    boardsDesc: "从全图看清五块盘的连接关系，选择单盘核对旋转角度、接门和雕文。",
     galleryTitle: "游戏实拍",
     galleryHint: "点图查看大图",
     galleryGear: "装备词条",
-    galleryGearDesc: "下版预览：两件靴子的力量词条由青色色带相连，左侧的核心词条「怒气回复」以金色高亮。",
+    galleryGearDesc: "两件靴子的力量词条由青色色带相连，左侧的核心词条「怒气回复」以金色高亮。",
     gallerySkill: "技能树",
     gallerySkillDesc: "旋风斩节点旁直接显示攻略等级 15/15。",
     galleryParagon: "巅峰盘节点",
@@ -16,8 +35,7 @@ const I18N = {
     brandSub: "洪哥游戏浮层助手",
     heroBadge: "Windows 原生 · 源码公开 · 免费下载",
     heroTitle: "少切屏，多刷图。",
-    heroDesc:
-      "洪哥打造的游戏内纯视觉配装与浮层助手。首期推出 <strong>HongHUD-D4</strong>：导入公开配装，游戏内实时高亮装备词条、技能树与巅峰盘路线。纯画面捕获 + 本机离线 OCR，不读内存、不注入进程。",
+    heroDesc: "用 <strong>HongHUD-D4</strong> 导入暗黑核公开配装，在游戏里对照装备、技能、巅峰盘和战争计划。世界 Boss 倒计时常驻小地图旁。仅使用画面捕获和本机 OCR，不读内存、不注入进程。",
     downloadBtn: "下载 HongHUD-D4 (Windows x64)",
     quarkDownload: "国内下载（夸克网盘）",
     sourceBtn: "查看 GitHub 源码",
@@ -72,11 +90,30 @@ const I18N = {
     versionPrefix: "最新版本：",
   },
   en: {
-    galleryLink: "See gameplay",
+    galleryLink: "See what's new",
+    newTitle: "World Boss alerts",
+    newLead: "See the next spawn without leaving the game.",
+    newDesc: "Load a build and enable highlights to see the timer below the minimap clock. Pin it to count down to the next spawn as soon as this one starts.",
+    mini: "Pinned timer",
+    pulse: "Alert preview",
+    miniAlt: "World Boss timer under the in-game clock",
+    pulseAlt: "The preview highlights the timer with a glowing gold border",
+    schedule: "View alert settings",
+    scheduleDesc: "Open World Boss in the toolbar for four spawn times and alerts up to an hour ahead. The gold border pulses in the final minute. Sound is optional.",
+    estimate: "Times are estimates based on your system clock. Check the game map for changes.",
+    deskTitle: "Explore your build on the desktop",
+    library: "Build library",
+    libraryDesc: "Filter by class, search or star builds. Each build remembers its last variant. Select core affixes on the gear page.",
+    warplan: "War Plans",
+    warplanDesc: "Compare target points across nine branches. Enlarge a route and select a node to see its rank cap.",
+    tree: "Skill tree and action bar",
+    treeDesc: "Select an action bar skill to find its branch. Pan and zoom to check target ranks and prerequisites.",
+    boards: "Paragon overview",
+    boardsDesc: "Follow the connections across five boards. Select one to check its rotation, gates and glyph.",
     galleryTitle: "In-game screenshots",
     galleryHint: "Select a screenshot to enlarge it",
     galleryGear: "Gear affixes",
-    galleryGearDesc: "Next release preview: a cyan band connects Strength on both boots. Fury regeneration, selected as a core affix, appears in gold on the left.",
+    galleryGearDesc: "A cyan band connects Strength on both boots. Fury regeneration, selected as a core affix, appears in gold on the left.",
     gallerySkill: "Skill tree",
     gallerySkillDesc: "The Whirlwind node shows the build’s target rank of 15/15.",
     galleryParagon: "Paragon nodes",
@@ -88,8 +125,7 @@ const I18N = {
     brandSub: "Native Game HUD Suite",
     heroBadge: "Windows Native · Source-Available · Free",
     heroTitle: "Less Alt-Tab, More Slaying.",
-    heroDesc:
-      "Lightweight native in-game visual HUD overlays crafted by Hong. Starting with <strong>HongHUD-D4</strong>: import public Diablo IV builds and highlight gear affixes, skill tree nodes, and paragon paths in real time via screen capture and local OCR—no memory reading, no injection.",
+    heroDesc: "Import a public Diablo IV build into <strong>HongHUD-D4</strong>. Compare gear, skills, Paragon and War Plans in game, and pin a World Boss timer by the minimap. Uses screen capture and local OCR without reading game memory or injecting code.",
     downloadBtn: "Download HongHUD-D4 (Windows x64)",
     quarkDownload: "Download via Quark Drive (China)",
     sourceBtn: "View Source on GitHub",
@@ -189,7 +225,8 @@ function renderReleaseInfo() {
   }
 
   const { version, sizeBytes, downloadUrl, checksumUrl, releaseUrl } = latestRelease;
-  versionEl.textContent = `${dict.versionPrefix}${version} · ${(sizeBytes / 1048576).toFixed(1)} MiB`;
+  const prefix = latestRelease.fallback ? "" : dict.versionPrefix;
+  versionEl.textContent = `${prefix}${version} · ${(sizeBytes / 1048576).toFixed(1)} MiB`;
   downloadBtn.href = downloadUrl;
   downloadLabel.textContent = currentLang === "zh"
     ? `下载 HongHUD-D4 ${version}` : `Download HongHUD-D4 ${version}`;
@@ -234,6 +271,18 @@ copyButton.addEventListener("click", async () => {
     status.textContent = I18N[currentLang].copyManually;
   }
 });
+
+const bossSwitch = document.querySelector(".boss-switch");
+bossSwitch.hidden = false;
+const modes = bossSwitch.querySelectorAll("button");
+for (const button of modes) {
+  button.addEventListener("click", () => {
+    for (const mode of modes) {
+      mode.setAttribute("aria-pressed", String(mode === button));
+      document.getElementById(mode.getAttribute("aria-controls")).hidden = mode !== button;
+    }
+  });
+}
 
 renderLang();
 fetchLatestRelease();
