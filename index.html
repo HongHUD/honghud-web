@@ -44,11 +44,11 @@
           <div class="pill" data-i18n="heroBadge">Windows 原生 · 源码公开 · 免费下载</div>
           <h1 data-i18n="heroTitle">少切屏，多刷图。</h1>
           <p class="hero-desc" data-i18n="heroDesc">
-            洪哥打造的游戏内纯视觉配装与浮层助手。首期推出 <strong>HongHUD-D4</strong>：导入公开配装，游戏内实时高亮装备词条、技能树与巅峰盘路线。纯画面捕获 + 本机离线 OCR，不读内存、不注入进程。
+            用 <strong>HongHUD-D4</strong> 导入暗黑核公开配装，在游戏里对照装备、技能、巅峰盘和战争计划。世界 Boss 倒计时常驻小地图旁。仅使用画面捕获和本机 OCR，不读内存、不注入进程。
           </p>
 
           <div class="cta-row">
-            <a id="download-btn" class="btn-primary" href="https://github.com/HongHUD/HongHUD-D4/releases/latest" target="_blank" rel="noopener noreferrer">
+            <a id="download-btn" class="btn-primary" href="https://github.com/HongHUD/HongHUD-D4/releases/download/v0.0.6/HongHUD-D4-v0.0.6-test-windows-x64.zip" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.47 10.78a.75.75 0 0 0 1.06 0l3.75-3.75a.75.75 0 0 0-1.06-1.06L8.75 8.44V1.75a.75.75 0 0 0-1.5 0v6.69L4.78 5.97a.75.75 0 0 0-1.06 1.06l3.75 3.75ZM3.75 13a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Z"/></svg>
               <span id="download-label" data-i18n="downloadBtn">下载 HongHUD-D4 (Windows x64)</span>
             </a>
@@ -56,7 +56,7 @@
             <a class="btn-secondary" href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer" data-i18n="sourceBtn">
               查看 GitHub 源码
             </a>
-            <a class="gallery-link" href="#gameplay" data-i18n="galleryLink">查看游戏实拍</a>
+            <a class="gallery-link" href="#gameplay" data-i18n="galleryLink">查看新版实拍</a>
           </div>
 
           <div class="release-meta">
@@ -87,18 +87,73 @@
 
     <section id="gameplay" class="section" aria-labelledby="gameplay-title">
       <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">HONGHUD-D4 · v0.0.6</span>
+          <h2 id="gameplay-title" data-i18n="newTitle">世界 Boss 提醒</h2>
+        </div>
+        <div class="boss-showcase">
+          <div class="boss-copy">
+            <h3 data-i18n="newLead">不用切出游戏，抬眼就能看到下一场。</h3>
+            <p data-i18n="newDesc">加载攻略并开启高亮，倒计时就会显示在小地图时钟下方。开启常驻模式，本场开始时自动切换到下一场。</p>
+            <p data-i18n="scheduleDesc">点击助手顶栏的「世界 Boss」查看四场时间，最多可提前 1 小时提醒。最后一分钟金色边框会呼吸闪烁，提示音可单独开启。</p>
+            <a class="schedule-link" href="assets/v006/schedule.webp" data-i18n="schedule">查看提醒设置</a>
+            <small data-i18n="estimate">按本机时间和常规周期推算，实际场次以游戏地图为准。</small>
+          </div>
+          <div class="boss-demo">
+            <div class="boss-switch" hidden>
+              <button type="button" aria-pressed="true" aria-controls="mini" data-i18n="mini">常驻倒计时</button>
+              <button type="button" aria-pressed="false" aria-controls="pulse" data-i18n="pulse">提醒预览</button>
+            </div>
+            <div id="mini"><a href="assets/v006/minimap.webp"><img src="assets/v006/minimap.webp" width="574" height="349" loading="lazy" decoding="async" alt="游戏右上角时钟下方的世界 Boss 倒计时" data-i18n-alt="miniAlt"></a></div>
+            <div id="pulse" hidden><a href="assets/v006/reminder.webp"><img src="assets/v006/reminder.webp" width="574" height="349" loading="lazy" decoding="async" alt="点击预览提醒后，小地图上方出现发光的金色边框" data-i18n-alt="pulseAlt"></a></div>
+          </div>
+        </div>
         <div class="section-head gameplay-head">
-          <h2 id="gameplay-title" data-i18n="galleryTitle">游戏实拍</h2>
+          <h2 data-i18n="deskTitle">在助手里看攻略</h2>
+          <p data-i18n="galleryHint">点图查看大图</p>
+        </div>
+        <div class="gameplay-grid desktop-grid">
+          <figure class="gameplay-shot">
+            <a href="assets/v006/library.webp"><img src="assets/v006/library.webp" width="2548" height="1342" loading="lazy" decoding="async" alt="按职业筛选、搜索或收藏攻略。切换时会恢复上次的方案，装备页可直接勾选核心词条。" data-i18n-alt="libraryDesc"></a>
+            <figcaption>
+              <h3 data-i18n="library">多职业攻略库</h3>
+              <p data-i18n="libraryDesc">按职业筛选、搜索或收藏攻略。切换时会恢复上次的方案，装备页可直接勾选核心词条。</p>
+            </figcaption>
+          </figure>
+          <figure class="gameplay-shot">
+            <a href="assets/v006/warplan.webp"><img src="assets/v006/warplan.webp" width="1640" height="1014" loading="lazy" decoding="async" alt="九个分支的目标点数一屏查看。选中分支，放大路线，再点节点查看加点上限。" data-i18n-alt="warplanDesc"></a>
+            <figcaption>
+              <h3 data-i18n="warplan">战争计划</h3>
+              <p data-i18n="warplanDesc">九个分支的目标点数一屏查看。选中分支，放大路线，再点节点查看加点上限。</p>
+            </figcaption>
+          </figure>
+          <figure class="gameplay-shot">
+            <a href="assets/v006/tree.webp"><img src="assets/v006/tree.webp" width="1640" height="1014" loading="lazy" decoding="async" alt="点底部技能定位对应分支，拖动或缩放查看目标等级和前置路线。" data-i18n-alt="treeDesc"></a>
+            <figcaption>
+              <h3 data-i18n="tree">技能树与技能栏</h3>
+              <p data-i18n="treeDesc">点底部技能定位对应分支，拖动或缩放查看目标等级和前置路线。</p>
+            </figcaption>
+          </figure>
+          <figure class="gameplay-shot">
+            <a href="assets/v006/boards.webp"><img src="assets/v006/boards.webp" width="1640" height="1014" loading="lazy" decoding="async" alt="从全图看清五块盘的连接关系，选择单盘核对旋转角度、接门和雕文。" data-i18n-alt="boardsDesc"></a>
+            <figcaption>
+              <h3 data-i18n="boards">巅峰盘全图</h3>
+              <p data-i18n="boardsDesc">从全图看清五块盘的连接关系，选择单盘核对旋转角度、接门和雕文。</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="section-head gameplay-head">
+          <h2 data-i18n="galleryTitle">游戏实拍</h2>
           <p id="gallery-hint" data-i18n="galleryHint">点图查看大图</p>
         </div>
         <div class="gameplay-grid">
           <figure class="gameplay-shot">
             <a href="assets/gameplay/gear-comparison-preview.png" aria-labelledby="gear-title gallery-hint">
-              <img src="assets/gameplay/gear-comparison-preview.png" width="1070" height="825" loading="lazy" decoding="async" alt="下版预览：两件靴子的力量词条由青色色带相连，左侧的核心词条「怒气回复」以金色高亮。" data-i18n-alt="galleryGearDesc">
+              <img src="assets/gameplay/gear-comparison-preview.png" width="1070" height="825" loading="lazy" decoding="async" alt="两件靴子的力量词条由青色色带相连，左侧的核心词条「怒气回复」以金色高亮。" data-i18n-alt="galleryGearDesc">
             </a>
             <figcaption>
               <h3 id="gear-title" data-i18n="galleryGear">装备词条</h3>
-              <p data-i18n="galleryGearDesc">下版预览：两件靴子的力量词条由青色色带相连，左侧的核心词条「怒气回复」以金色高亮。</p>
+              <p data-i18n="galleryGearDesc">两件靴子的力量词条由青色色带相连，左侧的核心词条「怒气回复」以金色高亮。</p>
             </figcaption>
           </figure>
           <figure class="gameplay-shot">

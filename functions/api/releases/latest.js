@@ -34,9 +34,15 @@ export async function onRequestGet({ request, waitUntil }) {
     waitUntil(cache.put(key, result.clone()));
     return result;
   } catch {
-    return Response.json({ error: "Release unavailable", releaseUrl: releases + "/latest" }, {
-      status: 503,
-      headers: { "Cache-Control": "no-store", "Retry-After": "60" },
+    // Verified at deployment. Keep a usable download during transient GitHub API failures.
+    const version = "v0.0.6";
+    const downloadUrl = `${releases}/download/${version}/HongHUD-D4-${version}-test-windows-x64.zip`;
+    return Response.json({
+      version, publishedAt: "2026-12-14T19:04:41Z", sizeBytes: 23766608,
+      downloadUrl, checksumUrl: downloadUrl + ".sha256", releaseUrl: `${releases}/tag/${version}`,
+      fallback: true,
+    }, {
+      headers: { "Cache-Control": "no-store" },
     });
   }
 }
