@@ -1,23 +1,11 @@
 const I18N = {
   zh: {
-    galleryLink: "查看游戏实拍",
-    galleryTitle: "游戏实拍",
-    galleryHint: "点图查看大图",
-    galleryGear: "装备词条",
-    galleryGearDesc: "下版预览：两件靴子的力量词条由青色色带相连，左侧的核心词条「怒气回复」以金色高亮。",
-    gallerySkill: "技能树",
-    gallerySkillDesc: "旋风斩节点旁直接显示攻略等级 15/15。",
-    galleryParagon: "巅峰盘节点",
-    galleryParagonDesc: "金圈标出攻略节点，雕文位置旁显示「利用 Lv.150」。",
-    galleryPicker: "巅峰盘选择",
-    galleryPickerDesc: "切到「血怒」时，金框圈出盘名，提示这就是下一块目标盘。",
     title: "HongHUD · 洪哥游戏浮层助手",
     toggle: "EN",
     brandSub: "洪哥游戏浮层助手",
     heroBadge: "Windows 原生 · 源码公开 · 免费下载",
     heroTitle: "少切屏，多刷图。",
-    heroDesc:
-      "洪哥打造的游戏内纯视觉配装与浮层助手。首期推出 <strong>HongHUD-D4</strong>：导入公开配装，游戏内实时高亮装备词条、技能树与巅峰盘路线。纯画面捕获 + 本机离线 OCR，不读内存、不注入进程。",
+    heroDesc: "把暗黑核攻略导入 <strong>HongHUD-D4</strong>，先看整套配装，再回到《暗黑破坏神 IV》。悬停装备对照词条，打开技能树和巅峰盘就能看到攻略目标。通过画面捕获和本机 OCR 识别，不读游戏内存，不注入进程。",
     downloadBtn: "下载 HongHUD-D4 (Windows x64)",
     quarkDownload: "国内下载（夸克网盘）",
     sourceBtn: "查看 GitHub 源码",
@@ -35,34 +23,28 @@ const I18N = {
     releasePlatform: "Windows 10/11 x64（使用系统 WebView2）",
     allReleases: "全部版本",
     featEyebrow: "CORE CAPABILITIES",
-    featTitle: "为实战刷图设计的原生体验",
-    feat1Title: "装备词条秒级高亮",
-    feat1Desc:
-      "悬停背包或仓库装备，本机离线 OCR 实时识别并高亮命中当前配装的目标词条，支持双卡对比与同部位一键切换。",
-    feat2Title: "技能树 & 巅峰盘引导",
-    feat2Desc:
-      "输入暗黑核公开编号或分享链接即可导入多套变体，切到游戏内技能树与巅峰盘自动标出目标节点、雕文与接门路线。",
-    feat3Title: "极速原生 & 透明可审计",
-    feat3Desc:
-      "Rust 原生桌面与悬浮层，轻量低占用。源码公开并由 GitHub Actions 云端自动构建发布，仅做视觉捕获，不碰游戏内存。",
+    featTitle: "攻略更新与活动提醒",
+    feat1Title: "对比更新，保留旧版",
+    feat1Desc: "按职业、赛季或关键词查找攻略。检查更新时先对比方案，再决定是否替换。每份攻略最多保留 10 个历史版本，可恢复整份攻略。",
+    feat2Title: "记住下一场世界 Boss",
+    feat2Desc: "在助手顶栏查看倒计时和接下来三场的本地时间。进入游戏后，在小地图旁看倒计时，还能设置开场提醒。",
+    feat3Title: "地狱狂潮地图提示",
+    feat3Desc: "小地图和大地图可分别开关蠕虫候选点。金圈表示可能出现的位置，无法确认是否已刷新。地图定位和装备文字识别均在本机完成。",
     quickEyebrow: "QUICK START",
     quickTitle: "三步上手 HongHUD-D4",
     step1Title: "解压并运行",
-    step1Desc:
-      "从上方下载轻量 ZIP，完整解压后双击 <code>HongHUD-D4.exe</code>，无需安装 Python 或复杂环境。",
+    step1Desc: "完整解压 Windows x64 轻量包，双击 <code>HongHUD-D4.exe</code>。便携版可在助手中检查更新。",
     step2Title: "导入公开配装",
-    step2Desc:
-      "粘贴暗黑核公开分享链接或编号（例如 <code>25BM</code>），选择对应职业与流派变体。",
+    step2Desc: "粘贴暗黑核分享文字、链接或编号（如 <code>25BM</code>），预览各套方案后选择「导入并使用」。",
     step3Title: "切回游戏查看高亮",
-    step3Desc:
-      "打开背包、技能树或巅峰盘即可查看提示。快捷键：<kbd>Alt</kbd> 切换同部位，<kbd>F8</kbd> 对照，<kbd>F9</kbd> 开关高亮。",
+    step3Desc: "打开背包、技能树或巅峰盘即可查看提示。快捷键：<kbd>Alt</kbd> 切换同部位，<kbd>F8</kbd> 对照，<kbd>F9</kbd> 开关高亮。",
     seriesEyebrow: "HONGHUD SERIES",
     seriesTitle: "洪哥游戏助手矩阵",
     statusLive: "已发布",
     statusPlanned: "规划中",
     statusFuture: "持续扩展",
     gameD4Title: "暗黑破坏神 IV",
-    gameD4Desc: "配装导入、装备词条 OCR 高亮、技能树与巅峰盘路线标记。",
+    gameD4Desc: "八职业配装总览、攻略版本管理，以及装备、技能、巅峰盘、佣兵和战争计划的游戏内提示。",
     gameD4Link: "前往仓库 →",
     gameD3Title: "暗黑破坏神 III",
     gameD3Desc: "面向暗黑 3 的轻量配装与游戏内视觉辅助工具，敬请期待。",
@@ -70,26 +52,36 @@ const I18N = {
     gameNextDesc: "延续同一套原生架构与视觉标准，逐步覆盖更多热爱的大作。",
     footerNotice: "仅限官方免费渠道发布，未经授权禁止商业倒卖",
     versionPrefix: "最新版本：",
+    galleryLink: "查看功能实拍",
+    galleryTitle: "配装助手与游戏内实拍",
+    galleryHint: "点击图片放大",
+    stableLabel: "已核验版本",
+    closePhoto: "关闭大图",
+    overviewAlt: "野蛮人配装总览，包含攻略库、世界 Boss 倒计时、装备、护身符和技能栏",
+    shotGear: "八职业配装总览",
+    shotGearDesc: "装备旁直接列出镶嵌物。右侧查看护身符与套装进度，底部六格技能栏对应游戏按键。",
+    shotImport: "导入前预览方案",
+    shotImportDesc: "同一份攻略里的技能和关键装备并排展示。也可以只收藏，保留当前配装和游戏内高亮。",
+    shotCompare: "游戏内装备双卡对比",
+    shotCompareDesc: "青色色带连接两件靴子上的力量词条。设为核心词条的怒气回复在左侧以金色标出。",
+    shotParagon: "游戏内巅峰盘引导",
+    shotParagonDesc: "「挑战者」居中显示在雕文插槽上。缩小后的金圈标出目标节点，留出红色连接标记。",
+    shotSkills: "在助手里规划技能",
+    shotSkillsDesc: "技能树和背景一起缩放。选中技能后，在右侧查看攻略目标等级和技能效果。",
+    shotRank: "游戏内技能等级",
+    shotRankDesc: "打开技能树，旋风斩旁的 15/15 就是当前方案的目标等级。",
+    shotMercenary: "佣兵与援军",
+    shotMercenaryDesc: "红线标出拉赫尔的目标技能路线。右侧列出雇用人选、援军技能和触发条件。",
+    shotWarplan: "战争计划九个分支",
+    shotWarplanDesc: "对照游戏内的分支顺序查看目标点数，选中分支后可放大路线、逐个核对节点。"
   },
   en: {
-    galleryLink: "See gameplay",
-    galleryTitle: "In-game screenshots",
-    galleryHint: "Select a screenshot to enlarge it",
-    galleryGear: "Gear affixes",
-    galleryGearDesc: "Next release preview: a cyan band connects Strength on both boots. Fury regeneration, selected as a core affix, appears in gold on the left.",
-    gallerySkill: "Skill tree",
-    gallerySkillDesc: "The Whirlwind node shows the build’s target rank of 15/15.",
-    galleryParagon: "Paragon nodes",
-    galleryParagonDesc: "Gold rings mark the build’s nodes, with Exploit Lv.150 labeled at the glyph socket.",
-    galleryPicker: "Board selection",
-    galleryPickerDesc: "A gold outline marks Blood Rage when the next board in the build is selected.",
     title: "HongHUD — Native In-Game Visual HUD Assistant",
     toggle: "中文",
     brandSub: "Native Game HUD Suite",
     heroBadge: "Windows Native · Source-Available · Free",
     heroTitle: "Less Alt-Tab, More Slaying.",
-    heroDesc:
-      "Lightweight native in-game visual HUD overlays crafted by Hong. Starting with <strong>HongHUD-D4</strong>: import public Diablo IV builds and highlight gear affixes, skill tree nodes, and paragon paths in real time via screen capture and local OCR—no memory reading, no injection.",
+    heroDesc: "Import a D2Core build into <strong>HongHUD-D4</strong> and review your loadout. Back in Diablo IV, hover over gear to compare affixes or open the skill tree and Paragon board to see your targets. Uses screen capture and local OCR without reading game memory or injecting code.",
     downloadBtn: "Download HongHUD-D4 (Windows x64)",
     quarkDownload: "Download via Quark Drive (China)",
     sourceBtn: "View Source on GitHub",
@@ -107,45 +99,58 @@ const I18N = {
     releasePlatform: "Windows 10/11 x64 (uses built-in WebView2)",
     allReleases: "All releases",
     featEyebrow: "CORE CAPABILITIES",
-    featTitle: "Built for Fast, Distraction-Free Gameplay",
-    feat1Title: "Instant Gear Affix Highlights",
-    feat1Desc:
-      "Hover over inventory or stash items for local on-device OCR matching. Highlight target build affixes instantly with side-by-side comparison support.",
-    feat2Title: "Skill Tree & Paragon Guides",
-    feat2Desc:
-      "Import public planner builds with multiple variants and view live in-game markers for target skills, paragon paths, glyphs, and board gates.",
-    feat3Title: "Native Speed & Verifiable Builds",
-    feat3Desc:
-      "Written in native Rust for minimal overhead. Source-available and automatically built via GitHub Actions—screen capture only, zero memory access.",
+    featTitle: "Build updates and event reminders",
+    feat1Title: "Compare and restore builds",
+    feat1Desc: "Filter by class, season or keyword. Compare changes before updating and restore an entire build from up to 10 previous versions.",
+    feat2Title: "Track World Boss spawns",
+    feat2Desc: "Check the countdown and the next three local spawn times in the app. See the timer by your minimap and set a reminder.",
+    feat3Title: "Helltide map markers",
+    feat3Desc: "Toggle Hellwyrm markers separately on the minimap and world map. Rings show possible locations, not confirmed spawns. Map matching and gear OCR run locally.",
     quickEyebrow: "QUICK START",
     quickTitle: "Up and Running in 3 Steps",
     step1Title: "Extract & Launch",
-    step1Desc:
-      "Download the lightweight ZIP above, extract it, and launch <code>HongHUD-D4.exe</code>. No Python or extra runtime setup required.",
+    step1Desc: "Extract the Windows x64 ZIP and run <code>HongHUD-D4.exe</code>. Check for updates in the portable app.",
     step2Title: "Import a Public Build",
-    step2Desc:
-      "Paste a public planner link or build code (e.g. <code>25BM</code>) and pick your class and variant.",
+    step2Desc: "Paste D2Core share text, a link or an ID such as <code>25BM</code>. Preview the variants, then import and activate one.",
     step3Title: "Switch Back to the Game",
-    step3Desc:
-      "Open your stash, skill tree, or paragon board to see live highlights. Hotkeys: <kbd>Alt</kbd> cycle slot, <kbd>F8</kbd> compare, <kbd>F9</kbd> toggle overlay.",
+    step3Desc: "Open your stash, skill tree, or paragon board to see live highlights. Hotkeys: <kbd>Alt</kbd> cycle slot, <kbd>F8</kbd> compare, <kbd>F9</kbd> toggle overlay.",
     seriesEyebrow: "HONGHUD SERIES",
     seriesTitle: "The HongHUD Lineup",
     statusLive: "Available",
     statusPlanned: "Planned",
     statusFuture: "Roadmap",
     gameD4Title: "Diablo IV",
-    gameD4Desc:
-      "Build importer, local OCR gear affix highlights, skill tree & paragon board overlays.",
+    gameD4Desc: "Browse eight class themes, manage build revisions and follow in-game targets for gear, skills, Paragon, mercenaries and War Plans.",
     gameD4Link: "View Repository →",
     gameD3Title: "Diablo III",
-    gameD3Desc:
-      "Lightweight native build & visual HUD helper for Diablo III—coming next.",
+    gameD3Desc: "Lightweight native build & visual HUD helper for Diablo III—coming next.",
     gameNextTitle: "Diablo V & More",
-    gameNextDesc:
-      "Expanding the same fast native HUD architecture to future releases and favorite titles.",
+    gameNextDesc: "Expanding the same fast native HUD architecture to future releases and favorite titles.",
     footerNotice: "Official free releases only. Unauthorized commercial resale prohibited.",
     versionPrefix: "Latest: ",
-  },
+    galleryLink: "Explore screenshots",
+    galleryTitle: "Build planner and in-game highlights",
+    galleryHint: "Select an image to enlarge",
+    stableLabel: "Verified build",
+    closePhoto: "Close image",
+    overviewAlt: "Barbarian overview with build library, World Boss timer, gear, Talisman and skill bar",
+    shotGear: "Eight class themes",
+    shotGearDesc: "See socketed items next to each piece, check Talisman set progress on the right and match all six skills to their keys.",
+    shotImport: "Preview build variants",
+    shotImportDesc: "Compare skills and key items across variants. Save a favorite without changing your active build or highlights.",
+    shotCompare: "Compare gear in game",
+    shotCompareDesc: "The cyan band connects Strength on both pairs of boots. Fury regeneration appears in gold as a priority affix on the left.",
+    shotParagon: "Paragon overlay",
+    shotParagonDesc: "Challenger is centered on its glyph socket. Smaller gold rings keep the red connection markers visible.",
+    shotSkills: "Review your skill tree",
+    shotSkillsDesc: "The tree and backdrop zoom together. Select a skill to see its target rank and effects on the right.",
+    shotRank: "In-game skill targets",
+    shotRankDesc: "Open the skill tree to see the target rank for Whirlwind, shown here as 15/15.",
+    shotMercenary: "Mercenaries and reinforcements",
+    shotMercenaryDesc: "Follow Raheir’s target skills in red. The side panel shows your hire, reinforcement skill and trigger.",
+    shotWarplan: "Nine War Plan branches",
+    shotWarplanDesc: "Review target points in the same order as the in-game tabs. Enlarge a branch to check its nodes individually."
+  }
 };
 
 let currentLang = (() => {
@@ -189,7 +194,7 @@ function renderReleaseInfo() {
   }
 
   const { version, sizeBytes, downloadUrl, checksumUrl, releaseUrl } = latestRelease;
-  versionEl.textContent = `${dict.versionPrefix}${version} · ${(sizeBytes / 1048576).toFixed(1)} MiB`;
+  versionEl.textContent = `${latestRelease.fallback ? dict.stableLabel + " · " : dict.versionPrefix}${version} · ${(sizeBytes / 1048576).toFixed(1)} MiB`;
   downloadBtn.href = downloadUrl;
   downloadLabel.textContent = currentLang === "zh"
     ? `下载 HongHUD-D4 ${version}` : `Download HongHUD-D4 ${version}`;
@@ -237,3 +242,18 @@ copyButton.addEventListener("click", async () => {
 
 renderLang();
 fetchLatestRelease();
+
+const photo = document.getElementById("photo");
+for (const link of document.querySelectorAll(".product-shot, .gameplay-shot a")) {
+  link.addEventListener("click", event => {
+    if (!photo.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const image = photo.querySelector("img");
+    image.alt = link.querySelector("img").alt;
+    image.src = link.href;
+    photo.showModal();
+  });
+}
+photo.addEventListener("click", event => {
+  if (event.target === photo) photo.close();
+});

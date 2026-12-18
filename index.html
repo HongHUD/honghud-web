@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HongHUD · 洪哥游戏浮层助手</title>
-  <meta name="description" content="HongHUD — Lightweight native in-game visual HUD overlay and build assistant series, starting with HongHUD-D4 for Diablo IV.">
+  <meta name="description" content="HongHUD-D4 · 暗黑破坏神 IV 配装助手，支持暗黑核攻略管理、装备对比和游戏内加点提示。">
   <meta property="og:title" content="HongHUD · 洪哥游戏浮层助手">
-  <meta property="og:description" content="轻量原生游戏内视觉配装与浮层助手，纯画面捕获 + 本机离线 OCR，源码公开。">
-  <meta property="og:image" content="https://honghud.app/assets/honghud-preview.png">
+  <meta property="og:description" content="导入暗黑核攻略，预览八职业配装，在游戏内核对装备词条、技能等级和巅峰盘路线。">
+  <meta property="og:image" content="https://honghud.app/assets/v008/overview.jpg">
   <meta property="og:url" content="https://honghud.app">
   <link rel="icon" href="assets/honghud.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/app-black.svg">
@@ -43,9 +43,7 @@
         <div class="hero-copy">
           <div class="pill" data-i18n="heroBadge">Windows 原生 · 源码公开 · 免费下载</div>
           <h1 data-i18n="heroTitle">少切屏，多刷图。</h1>
-          <p class="hero-desc" data-i18n="heroDesc">
-            洪哥打造的游戏内纯视觉配装与浮层助手。首期推出 <strong>HongHUD-D4</strong>：导入公开配装，游戏内实时高亮装备词条、技能树与巅峰盘路线。纯画面捕获 + 本机离线 OCR，不读内存、不注入进程。
-          </p>
+          <p class="hero-desc" data-i18n="heroDesc">把暗黑核攻略导入 <strong>HongHUD-D4</strong>，先看整套配装，再回到《暗黑破坏神 IV》。悬停装备对照词条，打开技能树和巅峰盘就能看到攻略目标。通过画面捕获和本机 OCR 识别，不读游戏内存，不注入进程。</p>
 
           <div class="cta-row">
             <a id="download-btn" class="btn-primary" href="https://github.com/HongHUD/HongHUD-D4/releases/latest" target="_blank" rel="noopener noreferrer">
@@ -56,7 +54,7 @@
             <a class="btn-secondary" href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer" data-i18n="sourceBtn">
               查看 GitHub 源码
             </a>
-            <a class="gallery-link" href="#gameplay" data-i18n="galleryLink">查看游戏实拍</a>
+            <a class="gallery-link" href="#gameplay" data-i18n="galleryLink">查看功能实拍</a>
           </div>
 
           <div class="release-meta">
@@ -69,6 +67,7 @@
             <a href="https://github.com/HongHUD/HongHUD-D4/releases" target="_blank" rel="noopener noreferrer" data-i18n="allReleases">全部版本</a>
           </div>
         </div>
+        <a class="product-shot" href="assets/v008/overview.jpg"><img src="assets/v008/overview.jpg" width="1242" height="756" alt="野蛮人配装总览，包含攻略库、世界 Boss 倒计时、装备、护身符和技能栏" data-i18n-alt="overviewAlt"></a>
         <aside class="community" aria-labelledby="community-title">
           <h2 id="community-title" data-i18n="communityTitle">HongHUD 玩家 QQ 群</h2>
           <a class="community-qr" href="https://qm.qq.com/q/3DO0xL0GYU" target="_blank" rel="noopener noreferrer">
@@ -87,48 +86,86 @@
 
     <section id="gameplay" class="section" aria-labelledby="gameplay-title">
       <div class="container">
+        <span class="eyebrow">HONGHUD-D4 &nbsp; / &nbsp; v0.0.8</span>
         <div class="section-head gameplay-head">
-          <h2 id="gameplay-title" data-i18n="galleryTitle">游戏实拍</h2>
-          <p id="gallery-hint" data-i18n="galleryHint">点图查看大图</p>
+          <h2 id="gameplay-title" data-i18n="galleryTitle">配装助手与游戏内实拍</h2>
+          <p id="gallery-hint" data-i18n="galleryHint">点击图片放大</p>
         </div>
         <div class="gameplay-grid">
           <figure class="gameplay-shot">
-            <a href="assets/gameplay/gear-comparison-preview.png" aria-labelledby="gear-title gallery-hint">
-              <img src="assets/gameplay/gear-comparison-preview.png" width="1070" height="825" loading="lazy" decoding="async" alt="下版预览：两件靴子的力量词条由青色色带相连，左侧的核心词条「怒气回复」以金色高亮。" data-i18n-alt="galleryGearDesc">
+            <a href="assets/v008/gear.jpg" aria-labelledby="gear-title gallery-hint">
+              <img src="assets/v008/gear.jpg" width="925" height="570" loading="lazy" decoding="async" alt="装备旁直接列出镶嵌物。右侧查看护身符与套装进度，底部六格技能栏对应游戏按键。" data-i18n-alt="shotGearDesc">
             </a>
             <figcaption>
-              <h3 id="gear-title" data-i18n="galleryGear">装备词条</h3>
-              <p data-i18n="galleryGearDesc">下版预览：两件靴子的力量词条由青色色带相连，左侧的核心词条「怒气回复」以金色高亮。</p>
+              <h3 id="gear-title" data-i18n="shotGear">八职业配装总览</h3>
+              <p data-i18n="shotGearDesc">装备旁直接列出镶嵌物。右侧查看护身符与套装进度，底部六格技能栏对应游戏按键。</p>
             </figcaption>
           </figure>
           <figure class="gameplay-shot">
-            <a href="assets/gameplay/skills.webp" aria-labelledby="skills-title gallery-hint">
-              <img src="assets/gameplay/skills-detail.webp" width="640" height="360" loading="lazy" decoding="async" alt="旋风斩节点旁直接显示攻略等级 15/15。" data-i18n-alt="gallerySkillDesc">
+            <a href="assets/v008/import.jpg" aria-labelledby="import-title gallery-hint">
+              <img src="assets/v008/import.jpg" width="925" height="570" loading="lazy" decoding="async" alt="同一份攻略里的技能和关键装备并排展示。也可以只收藏，保留当前配装和游戏内高亮。" data-i18n-alt="shotImportDesc">
             </a>
             <figcaption>
-              <h3 id="skills-title" data-i18n="gallerySkill">技能树</h3>
-              <p data-i18n="gallerySkillDesc">旋风斩节点旁直接显示攻略等级 15/15。</p>
+              <h3 id="import-title" data-i18n="shotImport">导入前预览方案</h3>
+              <p data-i18n="shotImportDesc">同一份攻略里的技能和关键装备并排展示。也可以只收藏，保留当前配装和游戏内高亮。</p>
             </figcaption>
           </figure>
           <figure class="gameplay-shot">
-            <a href="assets/gameplay/paragon.webp" aria-labelledby="paragon-title gallery-hint">
-              <img src="assets/gameplay/paragon-detail.webp" width="864" height="486" loading="lazy" decoding="async" alt="金圈标出攻略节点，雕文位置旁显示「利用 Lv.150」。" data-i18n-alt="galleryParagonDesc">
+            <a href="assets/gameplay/gear-comparison-preview.png" aria-labelledby="compare-title gallery-hint">
+              <img src="assets/gameplay/gear-comparison-preview.png" width="1070" height="825" loading="lazy" decoding="async" alt="青色色带连接两件靴子上的力量词条。设为核心词条的怒气回复在左侧以金色标出。" data-i18n-alt="shotCompareDesc">
             </a>
             <figcaption>
-              <h3 id="paragon-title" data-i18n="galleryParagon">巅峰盘节点</h3>
-              <p data-i18n="galleryParagonDesc">金圈标出攻略节点，雕文位置旁显示「利用 Lv.150」。</p>
+              <h3 id="compare-title" data-i18n="shotCompare">游戏内装备双卡对比</h3>
+              <p data-i18n="shotCompareDesc">青色色带连接两件靴子上的力量词条。设为核心词条的怒气回复在左侧以金色标出。</p>
             </figcaption>
           </figure>
           <figure class="gameplay-shot">
-            <a href="assets/gameplay/board-picker.webp" aria-labelledby="board-picker-title gallery-hint">
-              <img src="assets/gameplay/board-picker-detail.webp" width="640" height="360" loading="lazy" decoding="async" alt="切到「血怒」时，金框圈出盘名，提示这就是下一块目标盘。" data-i18n-alt="galleryPickerDesc">
+            <a href="assets/v008/paragon.jpg" aria-labelledby="paragon-title gallery-hint">
+              <img src="assets/v008/paragon.jpg" width="925" height="570" loading="lazy" decoding="async" alt="「挑战者」居中显示在雕文插槽上。缩小后的金圈标出目标节点，留出红色连接标记。" data-i18n-alt="shotParagonDesc">
             </a>
             <figcaption>
-              <h3 id="board-picker-title" data-i18n="galleryPicker">巅峰盘选择</h3>
-              <p data-i18n="galleryPickerDesc">切到「血怒」时，金框圈出盘名，提示这就是下一块目标盘。</p>
+              <h3 id="paragon-title" data-i18n="shotParagon">游戏内巅峰盘引导</h3>
+              <p data-i18n="shotParagonDesc">「挑战者」居中显示在雕文插槽上。缩小后的金圈标出目标节点，留出红色连接标记。</p>
+            </figcaption>
+          </figure>
+          <figure class="gameplay-shot">
+            <a href="assets/v008/skills.jpg" aria-labelledby="skills-title gallery-hint">
+              <img src="assets/v008/skills.jpg" width="925" height="570" loading="lazy" decoding="async" alt="技能树和背景一起缩放。选中技能后，在右侧查看攻略目标等级和技能效果。" data-i18n-alt="shotSkillsDesc">
+            </a>
+            <figcaption>
+              <h3 id="skills-title" data-i18n="shotSkills">在助手里规划技能</h3>
+              <p data-i18n="shotSkillsDesc">技能树和背景一起缩放。选中技能后，在右侧查看攻略目标等级和技能效果。</p>
+            </figcaption>
+          </figure>
+          <figure class="gameplay-shot">
+            <a href="assets/gameplay/skills.webp" aria-labelledby="rank-title gallery-hint">
+              <img src="assets/gameplay/skills-detail.webp" width="640" height="360" loading="lazy" decoding="async" alt="打开技能树，旋风斩旁的 15/15 就是当前方案的目标等级。" data-i18n-alt="shotRankDesc">
+            </a>
+            <figcaption>
+              <h3 id="rank-title" data-i18n="shotRank">游戏内技能等级</h3>
+              <p data-i18n="shotRankDesc">打开技能树，旋风斩旁的 15/15 就是当前方案的目标等级。</p>
+            </figcaption>
+          </figure>
+          <figure class="gameplay-shot">
+            <a href="assets/v008/mercenary.jpg" aria-labelledby="mercenary-title gallery-hint">
+              <img src="assets/v008/mercenary.jpg" width="925" height="570" loading="lazy" decoding="async" alt="红线标出拉赫尔的目标技能路线。右侧列出雇用人选、援军技能和触发条件。" data-i18n-alt="shotMercenaryDesc">
+            </a>
+            <figcaption>
+              <h3 id="mercenary-title" data-i18n="shotMercenary">佣兵与援军</h3>
+              <p data-i18n="shotMercenaryDesc">红线标出拉赫尔的目标技能路线。右侧列出雇用人选、援军技能和触发条件。</p>
+            </figcaption>
+          </figure>
+          <figure class="gameplay-shot">
+            <a href="assets/v008/warplan.jpg" aria-labelledby="warplan-title gallery-hint">
+              <img src="assets/v008/warplan.jpg" width="925" height="570" loading="lazy" decoding="async" alt="对照游戏内的分支顺序查看目标点数，选中分支后可放大路线、逐个核对节点。" data-i18n-alt="shotWarplanDesc">
+            </a>
+            <figcaption>
+              <h3 id="warplan-title" data-i18n="shotWarplan">战争计划九个分支</h3>
+              <p data-i18n="shotWarplanDesc">对照游戏内的分支顺序查看目标点数，选中分支后可放大路线、逐个核对节点。</p>
             </figcaption>
           </figure>
         </div>
+        <dialog id="photo"><form method="dialog"><button data-i18n="closePhoto">关闭大图</button></form><img alt=""></dialog>
       </div>
     </section>
 
@@ -136,23 +173,23 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow" data-i18n="featEyebrow">CORE CAPABILITIES</span>
-          <h2 data-i18n="featTitle">为实战刷图设计的原生体验</h2>
+          <h2 data-i18n="featTitle">攻略更新与活动提醒</h2>
         </div>
         <div class="cards-3">
           <article class="card">
             <div class="card-icon">◇</div>
-            <h3 data-i18n="feat1Title">装备词条秒级高亮</h3>
-            <p data-i18n="feat1Desc">悬停背包或仓库装备，本机离线 OCR 实时识别并高亮命中当前配装的目标词条，支持双卡对比与同部位一键切换。</p>
+            <h3 data-i18n="feat1Title">对比更新，保留旧版</h3>
+            <p data-i18n="feat1Desc">按职业、赛季或关键词查找攻略。检查更新时先对比方案，再决定是否替换。每份攻略最多保留 10 个历史版本，可恢复整份攻略。</p>
           </article>
           <article class="card">
             <div class="card-icon">✧</div>
-            <h3 data-i18n="feat2Title">技能树 &amp; 巅峰盘引导</h3>
-            <p data-i18n="feat2Desc">输入暗黑核公开编号或分享链接即可导入多套变体，切到游戏内技能树与巅峰盘自动标出目标节点、雕文与接门路线。</p>
+            <h3 data-i18n="feat2Title">记住下一场世界 Boss</h3>
+            <p data-i18n="feat2Desc">在助手顶栏查看倒计时和接下来三场的本地时间。进入游戏后，在小地图旁看倒计时，还能设置开场提醒。</p>
           </article>
           <article class="card">
             <div class="card-icon">⬡</div>
-            <h3 data-i18n="feat3Title">极速原生 &amp; 透明可审计</h3>
-            <p data-i18n="feat3Desc">Rust 原生桌面与悬浮层，轻量低占用。源码公开并由 GitHub Actions 云端自动构建发布，仅做视觉捕获，不碰游戏内存。</p>
+            <h3 data-i18n="feat3Title">地狱狂潮地图提示</h3>
+            <p data-i18n="feat3Desc">小地图和大地图可分别开关蠕虫候选点。金圈表示可能出现的位置，无法确认是否已刷新。地图定位和装备文字识别均在本机完成。</p>
           </article>
         </div>
       </div>
@@ -169,14 +206,14 @@
             <span class="step-num">01</span>
             <div>
               <h3 data-i18n="step1Title">解压并运行</h3>
-              <p data-i18n="step1Desc">从上方下载轻量 ZIP，完整解压后双击 <code>HongHUD-D4.exe</code>，无需安装 Python 或复杂环境。</p>
+              <p data-i18n="step1Desc">完整解压 Windows x64 轻量包，双击 <code>HongHUD-D4.exe</code>。便携版可在助手中检查更新。</p>
             </div>
           </div>
           <div class="step">
             <span class="step-num">02</span>
             <div>
               <h3 data-i18n="step2Title">导入公开配装</h3>
-              <p data-i18n="step2Desc">粘贴暗黑核公开分享链接或编号（例如 <code>25BM</code>），选择对应职业与流派变体。</p>
+              <p data-i18n="step2Desc">粘贴暗黑核分享文字、链接或编号（如 <code>25BM</code>），预览各套方案后选择「导入并使用」。</p>
             </div>
           </div>
           <div class="step">
@@ -203,7 +240,7 @@
               <span class="code-tag">HongHUD-D4</span>
             </div>
             <h3 data-i18n="gameD4Title">暗黑破坏神 IV</h3>
-            <p data-i18n="gameD4Desc">配装导入、装备词条 OCR 高亮、技能树与巅峰盘路线标记。</p>
+            <p data-i18n="gameD4Desc">八职业配装总览、攻略版本管理，以及装备、技能、巅峰盘、佣兵和战争计划的游戏内提示。</p>
             <a class="card-link" href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer" data-i18n="gameD4Link">前往仓库 →</a>
           </article>
           <article class="card card-muted">
