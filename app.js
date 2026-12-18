@@ -1,62 +1,46 @@
 const I18N = {
   zh: {
-    title: "HongHUD · 洪哥游戏浮层助手",
+    start: "使用指南", players: "玩家交流群", overview: "助手主界面",
+    privacy: "使用系统 WebView2，画面捕获与文字识别在本机完成。不读取游戏内存，不注入进程。",
+    title: "洪哥暗黑4助手 · HongHUD",
     toggle: "EN",
     brandSub: "洪哥游戏浮层助手",
-    heroBadge: "Windows 原生 · 源码公开 · 免费下载",
-    heroTitle: "少切屏，多刷图。",
-    heroDesc: "把暗黑核攻略导入 <strong>HongHUD-D4</strong>，先看整套配装，再回到《暗黑破坏神 IV》。悬停装备对照词条，打开技能树和巅峰盘就能看到攻略目标。通过画面捕获和本机 OCR 识别，不读游戏内存，不注入进程。",
-    downloadBtn: "下载 HongHUD-D4 (Windows x64)",
-    quarkDownload: "国内下载（夸克网盘）",
-    sourceBtn: "查看 GitHub 源码",
-    communityTitle: "HongHUD 玩家 QQ 群",
-    groupNumber: "群号",
+    heroBadge: "HONGHUD  /  DIABLO IV",
+    heroTitle: "洪哥暗黑4助手",
+    heroDesc: "导入暗黑核攻略，在游戏里直接对照装备词条、技能等级和巅峰盘路线。",
+    downloadBtn: "下载 Windows 版",
+    quarkDownload: "夸克网盘下载",
     joinQQ: "加入 QQ 群",
     qrAlt: "QQ 扫码加入 HongHUD 玩家群",
-    showQR: "查看二维码",
     copyNumber: "复制群号",
     copied: "群号已复制",
     copyManually: "群号已选中，请手动复制",
     releaseNotes: "更新说明",
     releaseChecking: "最新版本：获取中…",
     releaseFallback: "最新版本：前往 GitHub Releases 查看",
-    releasePlatform: "Windows 10/11 x64（使用系统 WebView2）",
+    releasePlatform: "Windows 10 / 11 x64",
     allReleases: "全部版本",
-    featEyebrow: "CORE CAPABILITIES",
-    featTitle: "攻略更新与活动提醒",
+    featTitle: "攻略与地图提醒",
     feat1Title: "对比更新，保留旧版",
     feat1Desc: "按职业、赛季或关键词查找攻略。检查更新时先对比方案，再决定是否替换。每份攻略最多保留 10 个历史版本，可恢复整份攻略。",
-    feat2Title: "记住下一场世界 Boss",
+    feat2Title: "世界 Boss 倒计时",
     feat2Desc: "在助手顶栏查看倒计时和接下来三场的本地时间。进入游戏后，在小地图旁看倒计时，还能设置开场提醒。",
     feat3Title: "地狱狂潮地图提示",
     feat3Desc: "小地图和大地图可分别开关蠕虫候选点。金圈表示可能出现的位置，无法确认是否已刷新。地图定位和装备文字识别均在本机完成。",
-    quickEyebrow: "QUICK START",
-    quickTitle: "三步上手 HongHUD-D4",
+    quickTitle: "使用指南",
     step1Title: "解压并运行",
     step1Desc: "完整解压 Windows x64 轻量包，双击 <code>HongHUD-D4.exe</code>。便携版可在助手中检查更新。",
     step2Title: "导入公开配装",
     step2Desc: "粘贴暗黑核分享文字、链接或编号（如 <code>25BM</code>），预览各套方案后选择「导入并使用」。",
     step3Title: "切回游戏查看高亮",
     step3Desc: "打开背包、技能树或巅峰盘即可查看提示。快捷键：<kbd>Alt</kbd> 切换同部位，<kbd>F8</kbd> 对照，<kbd>F9</kbd> 开关高亮。",
-    seriesEyebrow: "HONGHUD SERIES",
-    seriesTitle: "洪哥游戏助手矩阵",
-    statusLive: "已发布",
-    statusPlanned: "规划中",
-    statusFuture: "持续扩展",
-    gameD4Title: "暗黑破坏神 IV",
-    gameD4Desc: "八职业配装总览、攻略版本管理，以及装备、技能、巅峰盘、佣兵和战争计划的游戏内提示。",
-    gameD4Link: "前往仓库 →",
-    gameD3Title: "暗黑破坏神 III",
-    gameD3Desc: "面向暗黑 3 的轻量配装与游戏内视觉辅助工具，敬请期待。",
-    gameNextTitle: "暗黑 V 及更多游戏",
-    gameNextDesc: "延续同一套原生架构与视觉标准，逐步覆盖更多热爱的大作。",
     footerNotice: "仅限官方免费渠道发布，未经授权禁止商业倒卖",
     versionPrefix: "最新版本：",
-    galleryLink: "查看功能实拍",
-    galleryTitle: "配装助手与游戏内实拍",
+    galleryLink: "功能实拍",
+    galleryTitle: "功能实拍",
     galleryHint: "点击图片放大",
     stableLabel: "已核验版本",
-    closePhoto: "关闭大图",
+    closePhoto: "关闭", fit: "全图", zoom: "放大",
     overviewAlt: "野蛮人配装总览，包含攻略库、世界 Boss 倒计时、装备、护身符和技能栏",
     shotGear: "八职业配装总览",
     shotGearDesc: "装备旁直接列出镶嵌物。右侧查看护身符与套装进度，底部六格技能栏对应游戏按键。",
@@ -76,63 +60,47 @@ const I18N = {
     shotWarplanDesc: "对照游戏内的分支顺序查看目标点数，选中分支后可放大路线、逐个核对节点。"
   },
   en: {
-    title: "HongHUD — Native In-Game Visual HUD Assistant",
+    start: "Guide", players: "Community", overview: "App overview",
+    privacy: "Uses WebView2, screen capture and local OCR. No game memory access or code injection.",
+    title: "HongHUD · Diablo IV Companion",
     toggle: "中文",
     brandSub: "Native Game HUD Suite",
-    heroBadge: "Windows Native · Source-Available · Free",
-    heroTitle: "Less Alt-Tab, More Slaying.",
-    heroDesc: "Import a D2Core build into <strong>HongHUD-D4</strong> and review your loadout. Back in Diablo IV, hover over gear to compare affixes or open the skill tree and Paragon board to see your targets. Uses screen capture and local OCR without reading game memory or injecting code.",
-    downloadBtn: "Download HongHUD-D4 (Windows x64)",
-    quarkDownload: "Download via Quark Drive (China)",
-    sourceBtn: "View Source on GitHub",
-    communityTitle: "HongHUD QQ Group",
-    groupNumber: "Group ID",
+    heroBadge: "HONGHUD  /  WINDOWS",
+    heroTitle: "Diablo IV Companion",
+    heroDesc: "Import a D2Core build to compare affixes, check skill ranks and follow your Paragon path in game.",
+    downloadBtn: "Download for Windows",
+    quarkDownload: "Quark Drive",
     joinQQ: "Join QQ group",
     qrAlt: "Scan with QQ to join the HongHUD group",
-    showQR: "View QR code",
     copyNumber: "Copy ID",
     copied: "Group ID copied",
     copyManually: "Group ID selected. Copy it manually.",
     releaseNotes: "Release notes",
     releaseChecking: "Latest release: checking…",
     releaseFallback: "Latest release: view on GitHub Releases",
-    releasePlatform: "Windows 10/11 x64 (uses built-in WebView2)",
+    releasePlatform: "Windows 10 / 11 x64",
     allReleases: "All releases",
-    featEyebrow: "CORE CAPABILITIES",
-    featTitle: "Build updates and event reminders",
+    featTitle: "Guides and events",
     feat1Title: "Compare and restore builds",
     feat1Desc: "Filter by class, season or keyword. Compare changes before updating and restore an entire build from up to 10 previous versions.",
-    feat2Title: "Track World Boss spawns",
+    feat2Title: "World Boss timer",
     feat2Desc: "Check the countdown and the next three local spawn times in the app. See the timer by your minimap and set a reminder.",
     feat3Title: "Helltide map markers",
     feat3Desc: "Toggle Hellwyrm markers separately on the minimap and world map. Rings show possible locations, not confirmed spawns. Map matching and gear OCR run locally.",
-    quickEyebrow: "QUICK START",
-    quickTitle: "Up and Running in 3 Steps",
+    quickTitle: "Getting started",
     step1Title: "Extract & Launch",
     step1Desc: "Extract the Windows x64 ZIP and run <code>HongHUD-D4.exe</code>. Check for updates in the portable app.",
     step2Title: "Import a Public Build",
     step2Desc: "Paste D2Core share text, a link or an ID such as <code>25BM</code>. Preview the variants, then import and activate one.",
     step3Title: "Switch Back to the Game",
     step3Desc: "Open your stash, skill tree, or paragon board to see live highlights. Hotkeys: <kbd>Alt</kbd> cycle slot, <kbd>F8</kbd> compare, <kbd>F9</kbd> toggle overlay.",
-    seriesEyebrow: "HONGHUD SERIES",
-    seriesTitle: "The HongHUD Lineup",
-    statusLive: "Available",
-    statusPlanned: "Planned",
-    statusFuture: "Roadmap",
-    gameD4Title: "Diablo IV",
-    gameD4Desc: "Browse eight class themes, manage build revisions and follow in-game targets for gear, skills, Paragon, mercenaries and War Plans.",
-    gameD4Link: "View Repository →",
-    gameD3Title: "Diablo III",
-    gameD3Desc: "Lightweight native build & visual HUD helper for Diablo III—coming next.",
-    gameNextTitle: "Diablo V & More",
-    gameNextDesc: "Expanding the same fast native HUD architecture to future releases and favorite titles.",
     footerNotice: "Official free releases only. Unauthorized commercial resale prohibited.",
     versionPrefix: "Latest: ",
-    galleryLink: "Explore screenshots",
-    galleryTitle: "Build planner and in-game highlights",
+    galleryLink: "Screenshots",
+    galleryTitle: "See it in action",
     galleryHint: "Select an image to enlarge",
     stableLabel: "Verified build",
-    closePhoto: "Close image",
+    closePhoto: "Close", fit: "Fit", zoom: "Zoom",
     overviewAlt: "Barbarian overview with build library, World Boss timer, gear, Talisman and skill bar",
     shotGear: "Eight class themes",
     shotGearDesc: "See socketed items next to each piece, check Talisman set progress on the right and match all six skills to their keys.",
@@ -178,6 +146,8 @@ function renderLang() {
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
     el.alt = dict[el.dataset.i18nAlt];
   });
+  copyButton.title = dict.copyNumber;
+  copyButton.setAttribute("aria-label", dict.copyNumber + " 1131417519");
   document.getElementById("copy-result").textContent = "";
   renderReleaseInfo();
 }
@@ -196,8 +166,7 @@ function renderReleaseInfo() {
   const { version, sizeBytes, downloadUrl, checksumUrl, releaseUrl } = latestRelease;
   versionEl.textContent = `${latestRelease.fallback ? dict.stableLabel + " · " : dict.versionPrefix}${version} · ${(sizeBytes / 1048576).toFixed(1)} MiB`;
   downloadBtn.href = downloadUrl;
-  downloadLabel.textContent = currentLang === "zh"
-    ? `下载 HongHUD-D4 ${version}` : `Download HongHUD-D4 ${version}`;
+  downloadLabel.textContent = dict.downloadBtn;
   const notes = document.getElementById("release-notes");
   const checksum = document.getElementById("release-checksum");
   notes.href = releaseUrl;
@@ -223,10 +192,12 @@ document.getElementById("lang-toggle").addEventListener("click", () => {
 });
 
 const copyButton = document.getElementById("copy-qq");
+let copyTimer;
 copyButton.hidden = false;
 copyButton.addEventListener("click", async () => {
   const number = document.getElementById("qq-number");
   const status = document.getElementById("copy-result");
+  clearTimeout(copyTimer);
   try {
     await navigator.clipboard.writeText(number.textContent);
     status.textContent = I18N[currentLang].copied;
@@ -238,22 +209,93 @@ copyButton.addEventListener("click", async () => {
     selection.addRange(range);
     status.textContent = I18N[currentLang].copyManually;
   }
+  copyTimer = setTimeout(() => { status.textContent = ""; }, 2500);
 });
 
 renderLang();
 fetchLatestRelease();
 
 const photo = document.getElementById("photo");
-for (const link of document.querySelectorAll(".product-shot, .gameplay-shot a")) {
+const photoView = photo.querySelector(".photo-view");
+const photoImage = photoView.querySelector("img");
+const zoomButton = document.getElementById("photo-zoom");
+function setZoom(zoomed) {
+  photoView.classList.toggle("zoomed", zoomed);
+  zoomButton.textContent = I18N[currentLang][zoomed ? "fit" : "zoom"];
+  photoView.scrollLeft = (photoView.scrollWidth - photoView.clientWidth) / 2;
+  photoView.scrollTop = (photoView.scrollHeight - photoView.clientHeight) / 2;
+}
+zoomButton.onclick = () => setZoom(!photoView.classList.contains("zoomed"));
+photoImage.onclick = zoomButton.onclick;
+photoImage.onload = () => {
+  if (photo.open) setZoom(photoView.classList.contains("zoomed"));
+};
+for (const link of document.querySelectorAll(".gameplay-shot a")) {
   link.addEventListener("click", event => {
     if (!photo.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const image = photo.querySelector("img");
-    image.alt = link.querySelector("img").alt;
-    image.src = link.href;
+    photo.querySelector("#photo-title").textContent = link.closest("figure").querySelector("h3").textContent;
+    photoImage.alt = link.querySelector("img").alt;
+    photoImage.src = link.href;
     photo.showModal();
+    setZoom(window.matchMedia("(max-width: 760px)").matches);
   });
 }
 photo.addEventListener("click", event => {
   if (event.target === photo) photo.close();
 });
+
+const classes = {
+  Sorcerer: "巫师", Barbarian: "野蛮人", Rogue: "游侠", Druid: "德鲁伊",
+  Necromancer: "死灵法师", Spiritborn: "魂灵师", Paladin: "圣骑士", Warlock: "术士"
+};
+const crests = document.querySelector(".crests");
+const portrait = document.querySelector("#hero-art");
+let activeClass = "Sorcerer";
+function labelClasses() {
+  for (const button of crests.children) {
+    const id = button.value;
+    const label = currentLang === "zh" ? classes[id] : id;
+    button.title = label;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("aria-pressed", id === activeClass);
+    if (id === activeClass) document.querySelector(".class-name").textContent = label;
+  }
+}
+for (const id of Object.keys(classes)) {
+  const button = document.createElement("button");
+  button.value = id;
+  button.innerHTML = '<img alt="" src="assets/classes/class-' + id + '.webp">';
+  button.onclick = async () => {
+    activeClass = id;
+    const next = new Image();
+    next.src = "assets/classes/portrait-" + id + ".webp";
+    await next.decode();
+    if (id !== activeClass) return;
+    portrait.src = next.src;
+    labelClasses();
+  };
+  crests.append(button);
+}
+labelClasses();
+document.querySelector("#lang-toggle").addEventListener("click", labelClasses);
+
+const shots = [...document.querySelectorAll(".gameplay-shot")];
+const index = document.createElement("div");
+index.className = "shot-index";
+shots[0].before(index);
+function showShot(selected) {
+  shots.forEach((shot, i) => {
+    shot.hidden = i !== selected;
+    index.children[i].setAttribute("aria-pressed", i === selected);
+  });
+}
+shots.forEach((shot, i) => {
+  const button = document.createElement("button");
+  const title = shot.querySelector("h3");
+  button.dataset.i18n = title.dataset.i18n;
+  button.textContent = title.textContent;
+  button.onclick = () => showShot(i);
+  index.append(button);
+});
+showShot(0);
