@@ -174,13 +174,21 @@ function renderReleaseInfo() {
   notes.hidden = checksum.hidden = false;
 }
 
+let checkingRelease = false;
+let nextCheck = 0;
+
 async function fetchLatestRelease() {
+  if (checkingRelease || Date.now() < nextCheck) return;
+  checkingRelease = true;
   try {
     const res = await fetch("/api/releases/latest", { signal: AbortSignal.timeout(10000) });
     if (!res.ok) throw new Error("Release unavailable");
     latestRelease = await res.json();
   } catch {
-    latestRelease = null;
+    latestRelease = latestRelease ? { ...latestRelease, fallback: true } : null;
+  } finally {
+    checkingRelease = false;
+    nextCheck = Date.now() + (latestRelease && !latestRelease.fallback ? 120000 : 60000);
   }
   renderReleaseInfo();
 }
@@ -214,6 +222,12 @@ copyButton.addEventListener("click", async () => {
 
 renderLang();
 fetchLatestRelease();
+function refreshVisiblePage() {
+  if (!document.hidden) fetchLatestRelease();
+}
+document.addEventListener("visibilitychange", refreshVisiblePage);
+window.addEventListener("pageshow", refreshVisiblePage);
+setInterval(refreshVisiblePage, 60000);
 
 const photo = document.getElementById("photo");
 const photoView = photo.querySelector(".photo-view");
