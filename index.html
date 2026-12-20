@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>洪哥暗黑4助手 · HongHUD</title>
-  <meta name="description" content="HongHUD-D4 · 暗黑破坏神 IV 配装助手，支持暗黑核攻略管理、装备对比和游戏内加点提示。">
+  <meta name="description" content="HongHUD-D4 · 暗黑破坏神 IV 配装助手，支持五平台攻略导入、调谐棱柱、装备对比和游戏内加点提示。">
   <meta property="og:title" content="洪哥暗黑4助手 · HongHUD">
-  <meta property="og:description" content="导入暗黑核攻略，预览八职业配装，在游戏内核对装备词条、技能等级和巅峰盘路线。">
+  <meta property="og:description" content="从五个平台导入攻略，预览八职业配装，在游戏内核对装备词条、技能等级和巅峰盘路线。">
   <meta property="og:image" content="https://honghud.app/assets/v008/overview.jpg">
   <meta property="og:url" content="https://honghud.app">
   <link rel="icon" href="assets/honghud.ico" sizes="any">
@@ -24,7 +24,7 @@
           <span class="brand-sub" data-i18n="brandSub">洪哥游戏浮层助手</span>
         </div>
       </a>
-      <nav class="sections"><a href="#gameplay" data-i18n="galleryLink">功能实拍</a><a href="#start" data-i18n="start">使用指南</a><a href="#community" data-i18n="players">玩家交流群</a></nav>
+      <nav class="sections"><a href="#history" data-i18n="history">历史版本</a><a href="#gameplay" data-i18n="galleryLink">功能实拍</a><a href="#start" data-i18n="start">使用指南</a><a href="#community" data-i18n="players">玩家交流群</a></nav>
       <nav class="nav-actions">
         <button id="lang-toggle" class="btn-ghost" type="button" aria-label="Switch language">EN</button>
         <a class="btn-ghost" href="https://github.com/HongHUD/HongHUD-D4" target="_blank" rel="noopener noreferrer">
@@ -42,7 +42,7 @@
         <div class="hero-copy">
           <div class="pill" data-i18n="heroBadge">HONGHUD  /  DIABLO IV</div>
           <h1 data-i18n="heroTitle">洪哥暗黑4助手</h1>
-          <p class="hero-desc" data-i18n="heroDesc">导入暗黑核攻略，在游戏里直接对照装备词条、技能等级和巅峰盘路线。</p>
+          <p class="hero-desc" data-i18n="heroDesc">从五个平台导入攻略，在游戏里对照装备词条、调谐棱柱、技能等级和巅峰盘路线。</p>
 
           <div class="hero-actions">
             <div class="cta-row">
@@ -72,7 +72,7 @@
             <div class="release-links">
               <a id="release-notes" hidden target="_blank" rel="noopener noreferrer" data-i18n="releaseNotes">更新说明</a>
               <a id="release-checksum" hidden target="_blank" rel="noopener noreferrer">SHA-256</a>
-              <a href="https://github.com/HongHUD/HongHUD-D4/releases" target="_blank" rel="noopener noreferrer" data-i18n="allReleases">全部版本</a>
+              <a href="#history" data-i18n="history">历史版本</a>
             </div>
           </div>
         </div>
@@ -80,6 +80,17 @@
           <div class="class-name" aria-live="polite"></div>
           <div class="crests"></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="history" aria-labelledby="history-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="history-title" data-i18n="history">历史版本</h2>
+          <a href="https://github.com/HongHUD/HongHUD-D4/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>
+        </div>
+        <nav id="versions" aria-labelledby="history-title"></nav>
+        <article id="edition"></article>
       </div>
     </section>
 
@@ -215,14 +226,14 @@
             <span class="step-num">02</span>
             <div>
               <h3 data-i18n="step2Title">导入公开配装</h3>
-              <p data-i18n="step2Desc">粘贴暗黑核分享文字、链接或编号（如 <code>25BM</code>），预览各套方案后选择「导入并使用」。</p>
+              <p data-i18n="step2Desc">粘贴暗黑核、Maxroll、D4Builds、Mobalytics 或 InfinityBuilds 的公开链接，也可输入暗黑核编号。选好构筑和方案，点击「导入并使用」。</p>
             </div>
           </div>
           <div class="step">
             <span class="step-num">03</span>
             <div>
               <h3 data-i18n="step3Title">切回游戏查看高亮</h3>
-              <p data-i18n="step3Desc">打开背包、技能树或巅峰盘即可查看提示。快捷键：<kbd>Alt</kbd> 切换同部位，<kbd>F8</kbd> 对照，<kbd>F9</kbd> 开关高亮。</p>
+              <p data-i18n="step3Desc">悬停装备默认展开攻略目标。关闭自动展开后按 <kbd>F8</kbd> 对照。<kbd>Alt</kbd> 切换同部位目标，<kbd>F9</kbd> 开关高亮。</p>
             </div>
           </div>
         </div>
@@ -248,6 +259,7 @@
     </div>
   </footer>
 
+  <script src="history.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

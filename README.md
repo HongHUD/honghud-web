@@ -18,3 +18,9 @@ The website follows the stable releases of `HongHUD/HongHUD-D4` without a websit
 - If both lookups fail, an available last verified package from that edge (up to 24 hours old) is marked `fallback: true` and served without caching. With no verified package the API returns 503 and the website links to GitHub Releases. No version is pinned in the code.
 
 Run `node --test tests/releases.test.mjs` with Node.js 24. The fixture is the public signed manifest from v0.0.8.
+
+## Illustrated release history
+
+Link to `/#history` for the newest illustrated entry or use a tag such as `/#v0.0.9`. When preparing an illustrated update, prepend the tag, UTC publication date and bilingual stories to `editions` in `history.js`. Store public screenshots under `assets/`, check them for personal data and mark diagrams or examples from other versions with `illustration: true`. The history is curated separately from the automatic Windows download.
+
+Run `node --test tests/*.test.mjs` to check the release endpoint and history.

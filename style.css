@@ -235,3 +235,34 @@ h1{font-size:clamp(30px,8vw,50px);margin:12px 0}
   .roster { width: 45% }
   .hero-copy { --action-width: 380px }
 }
+
+#history{background:linear-gradient(165deg,#221912,transparent 42%)}
+#history .section-head a{order:2;font-size:14px}
+#history a{color:var(--gold)}
+#history a:hover{text-decoration:underline}
+#versions{display:grid;grid-template-columns:repeat(9,1fr);border-block:1px solid var(--line)}
+#versions a{text-align:center;padding:12px 0;font-weight:600;font-variant-numeric:tabular-nums;color:#cbbfb0}
+#versions a[aria-current=true]{color:#ffdcaa;background:linear-gradient(#381610,#632416);box-shadow:inset 0 -2px var(--gold)}
+#edition header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:26px 0 6px;font-size:14px}
+#edition time{color:#cbb39a;white-space:pre}
+#edition figure{display:grid;grid-template-columns:1fr 46%;gap:6%;align-items:center;padding:26px 0}
+#edition figure+figure{border-top:1px solid var(--line)}
+#edition h3{font-size:clamp(21px,2vw,28px);line-height:1.4}
+#edition p{color:#d1c6b6;margin-top:12px}
+#edition figure a{display:grid;justify-items:center;gap:8px;cursor:zoom-in;font-size:13px}
+#edition img{display:block;max-width:100%;max-height:380px;box-shadow:0 8px 24px #0006}
+@media(max-width:1000px){
+  .sections{gap:12px}
+}
+@media(max-width:880px){
+  #versions{grid-template-columns:repeat(3,1fr)}
+  #versions a{padding:7px 0;font-size:14px}
+  #edition figure{grid-template-columns:minmax(0,1fr);gap:20px}
+  #edition header{font-size:13px}
+  .sections{gap:6px;flex-wrap:wrap}
+}
+@media(max-width:440px){
+  .sections{font-size:13px}
+  #history .section-head a{font-size:12px}
+  #history .section-head:after{margin:0 8px}
+}

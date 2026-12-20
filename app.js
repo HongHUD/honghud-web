@@ -7,7 +7,7 @@ const I18N = {
     brandSub: "洪哥游戏浮层助手",
     heroBadge: "HONGHUD  /  DIABLO IV",
     heroTitle: "洪哥暗黑4助手",
-    heroDesc: "导入暗黑核攻略，在游戏里直接对照装备词条、技能等级和巅峰盘路线。",
+    heroDesc: "从五个平台导入攻略，在游戏里对照装备词条、调谐棱柱、技能等级和巅峰盘路线。",
     downloadBtn: "下载 Windows 版",
     quarkDownload: "夸克网盘下载",
     joinQQ: "加入 QQ 群",
@@ -19,7 +19,7 @@ const I18N = {
     releaseChecking: "最新版本：获取中…",
     releaseFallback: "最新版本：前往 GitHub Releases 查看",
     releasePlatform: "Windows 10 / 11 x64",
-    allReleases: "全部版本",
+    history: "历史版本",
     featTitle: "攻略与地图提醒",
     feat1Title: "对比更新，保留旧版",
     feat1Desc: "按职业、赛季或关键词查找攻略。检查更新时先对比方案，再决定是否替换。每份攻略最多保留 10 个历史版本，可恢复整份攻略。",
@@ -31,9 +31,9 @@ const I18N = {
     step1Title: "解压并运行",
     step1Desc: "完整解压 Windows x64 轻量包，双击 <code>HongHUD-D4.exe</code>。便携版可在助手中检查更新。",
     step2Title: "导入公开配装",
-    step2Desc: "粘贴暗黑核分享文字、链接或编号（如 <code>25BM</code>），预览各套方案后选择「导入并使用」。",
+    step2Desc: "粘贴暗黑核、Maxroll、D4Builds、Mobalytics 或 InfinityBuilds 的公开链接，也可输入暗黑核编号。选好构筑和方案，点击「导入并使用」。",
     step3Title: "切回游戏查看高亮",
-    step3Desc: "打开背包、技能树或巅峰盘即可查看提示。快捷键：<kbd>Alt</kbd> 切换同部位，<kbd>F8</kbd> 对照，<kbd>F9</kbd> 开关高亮。",
+    step3Desc: "悬停装备默认展开攻略目标。关闭自动展开后按 <kbd>F8</kbd> 对照。<kbd>Alt</kbd> 切换同部位目标，<kbd>F9</kbd> 开关高亮。",
     footerNotice: "仅限官方免费渠道发布，未经授权禁止商业倒卖",
     versionPrefix: "最新版本：",
     galleryLink: "功能实拍",
@@ -67,7 +67,7 @@ const I18N = {
     brandSub: "Native Game HUD Suite",
     heroBadge: "HONGHUD  /  WINDOWS",
     heroTitle: "Diablo IV Companion",
-    heroDesc: "Import a D2Core build to compare affixes, check skill ranks and follow your Paragon path in game.",
+    heroDesc: "Import builds from five sites. Check affixes, prisms, skill ranks and Paragon paths in game.",
     downloadBtn: "Download for Windows",
     quarkDownload: "Quark Drive",
     joinQQ: "Join QQ group",
@@ -79,7 +79,7 @@ const I18N = {
     releaseChecking: "Latest release: checking…",
     releaseFallback: "Latest release: view on GitHub Releases",
     releasePlatform: "Windows 10 / 11 x64",
-    allReleases: "All releases",
+    history: "Versions",
     featTitle: "Guides and events",
     feat1Title: "Compare and restore builds",
     feat1Desc: "Filter by class, season or keyword. Compare changes before updating and restore an entire build from up to 10 previous versions.",
@@ -91,9 +91,9 @@ const I18N = {
     step1Title: "Extract & Launch",
     step1Desc: "Extract the Windows x64 ZIP and run <code>HongHUD-D4.exe</code>. Check for updates in the portable app.",
     step2Title: "Import a Public Build",
-    step2Desc: "Paste D2Core share text, a link or an ID such as <code>25BM</code>. Preview the variants, then import and activate one.",
+    step2Desc: "Paste a public link from D2Core, Maxroll, D4Builds, Mobalytics or InfinityBuilds, or enter a D2Core ID. Choose a build and variant, then import and activate it.",
     step3Title: "Switch Back to the Game",
-    step3Desc: "Open your stash, skill tree, or paragon board to see live highlights. Hotkeys: <kbd>Alt</kbd> cycle slot, <kbd>F8</kbd> compare, <kbd>F9</kbd> toggle overlay.",
+    step3Desc: "Hover to see your target. If automatic comparison is off, press <kbd>F8</kbd>. Use <kbd>Alt</kbd> to cycle targets and <kbd>F9</kbd> to toggle highlights.",
     footerNotice: "Official free releases only. Unauthorized commercial resale prohibited.",
     versionPrefix: "Latest: ",
     galleryLink: "Screenshots",
@@ -150,6 +150,7 @@ function renderLang() {
   copyButton.setAttribute("aria-label", dict.copyNumber + " 1131417519");
   document.getElementById("copy-result").textContent = "";
   renderReleaseInfo();
+  renderHistory();
 }
 
 function renderReleaseInfo() {
@@ -244,17 +245,17 @@ photoImage.onclick = zoomButton.onclick;
 photoImage.onload = () => {
   if (photo.open) setZoom(photoView.classList.contains("zoomed"));
 };
-for (const link of document.querySelectorAll(".gameplay-shot a")) {
-  link.addEventListener("click", event => {
-    if (!photo.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    photo.querySelector("#photo-title").textContent = link.closest("figure").querySelector("h3").textContent;
-    photoImage.alt = link.querySelector("img").alt;
-    photoImage.src = link.href;
-    photo.showModal();
-    setZoom(window.matchMedia("(max-width: 760px)").matches);
-  });
-}
+document.addEventListener("click", event => {
+  const link = event.target.closest(".gameplay-shot a, #edition figure a");
+  if (!link) return;
+  if (!photo.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  photo.querySelector("#photo-title").textContent = link.closest("figure").querySelector("h3").textContent;
+  photoImage.alt = link.querySelector("img").alt;
+  photoImage.src = link.href;
+  photo.showModal();
+  setZoom(!link.closest(".wide") && window.matchMedia("(max-width: 760px)").matches);
+});
 photo.addEventListener("click", event => {
   if (event.target === photo) photo.close();
 });
