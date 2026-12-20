@@ -8,6 +8,13 @@ The production branch is `main` in `HongHUD/honghud-web`. Leave the build comman
 
 ## Desktop releases
 
-Publish the desktop app through the existing tag workflow in `HongHUD/HongHUD-D4`. The website reads that repository's latest published stable release. It enables direct download when both `HongHUD-D4-<tag>-test-windows-x64.zip` and its matching `.zip.sha256` have finished uploading. No website commit or deployment is required for each release.
+The website follows the stable releases of `HongHUD/HongHUD-D4` without a website deployment. Publish a stable `vMAJOR.MINOR.PATCH` tag with the existing release workflow. It uploads `HongHUD-D4-<tag>-test-windows-x64.zip`, the matching `.zip.sha256` and the signed `latest.json`. The separate Quark Drive share is managed manually.
 
-`GET /api/releases/latest` returns `version` (Git tag), `publishedAt`, `sizeBytes`, `downloadUrl`, `checksumUrl` and `releaseUrl`. Successful responses can be cached at the edge for five minutes. If GitHub is unavailable or the release is incomplete, the endpoint returns the last verified package pinned in the function with `fallback: true` and caching disabled. The page labels this as a verified build. The same read-only endpoint can be used by desktop clients to check for updates.
+`GET /api/releases/latest` returns `version`, `publishedAt`, `sizeBytes`, `downloadUrl`, `checksumUrl` and `releaseUrl`. Inspect `X-Release-Source` and `X-Release-API` to diagnose a lookup.
+
+- `github-api` checks the published release and both uploaded assets.
+- `signed-manifest` works without the REST quota. It verifies the desktop updater signature on GitHub's latest release manifest, checks the ZIP length and compares the checksum file with the signed digest. The manifest does not carry the release date, so `publishedAt` is null on this path. If rotating the signing key, update the public JWK in the function and the signed test fixture together.
+- Each edge location refreshes after two minutes on the next request. Successful responses allow 30 seconds of browser caching. Visible tabs recheck every two minutes and retry failures after a minute.
+- If both lookups fail, an available last verified package from that edge (up to 24 hours old) is marked `fallback: true` and served without caching. With no verified package the API returns 503 and the website links to GitHub Releases. No version is pinned in the code.
+
+Run `node --test tests/releases.test.mjs` with Node.js 24. The fixture is the public signed manifest from v0.0.8.
