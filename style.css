@@ -266,8 +266,3 @@ h1{font-size:clamp(30px,8vw,50px);margin:12px 0}
   #history .section-head a{font-size:12px}
   #history .section-head:after{margin:0 8px}
 }
-#edition figure.wide{grid-template-columns:minmax(0,1fr);gap:22px}
-#edition .wide img{width:100%;max-width:1100px;max-height:none}
-#edition .wide figcaption{display:contents}
-#edition .wide h3,#edition .wide p{margin:0}
-#edition .wide a{grid-row:3}
