@@ -254,7 +254,7 @@ document.addEventListener("click", event => {
   photoImage.alt = link.querySelector("img").alt;
   photoImage.src = link.href;
   photo.showModal();
-  setZoom(window.matchMedia("(max-width: 760px)").matches);
+  setZoom(!link.closest(".wide") && window.matchMedia("(max-width: 760px)").matches);
 });
 photo.addEventListener("click", event => {
   if (event.target === photo) photo.close();

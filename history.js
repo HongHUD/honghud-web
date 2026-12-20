@@ -15,9 +15,9 @@ const editions = [
         en: ["See every matching prism", "Find prism icons in the desktop affix grid and item details, on the in-game target card and on both items when comparing gear in your inventory or stash.", "Cold Resistance shows both matching prisms side by side. Icons identify affix groups. Check the in-game recipe for what can roll on a specific item."]
       },
       {
-        image: "v009/target.png",
-        zh: ["悬停装备，自动展开攻略目标", "默认展开对照，已关闭的设置会保留。想手动查看，在设置中关闭「一直显示装备词条对照」，再按 F8 展开或收起。", "勾选的核心词条会带金色下划线。打开「装备 → 图标与颜色」，可查阅强效、精造和回火标记。", "手柄选择装备时，攻略卡跟随所选装备，不再受鼠标位置影响。背包装备和双卡对比的词缀识别也有改进。"],
-        en: ["Hover to see your target", "Comparison opens automatically unless you previously disabled it. Turn off always-on comparison in Settings to toggle the card with F8.", "Gold underlines mark selected priority affixes. Open Gear → Icons and Colors for Greater Affix, Masterworking and Tempering symbols.", "On controller, the card follows the selected item independently of the mouse. Affix recognition is improved for inventory items and side-by-side comparisons."]
+        image: "v009/gear-comparison.jpg", wide: true,
+        zh: ["悬停装备，自动展开攻略目标", "悬停背包里的装备时，HongHUD 在游戏原有的两张卡片左侧加上「攻略目标」。从左到右，分别是攻略推荐、已装备和当前查看的装备。", "默认自动展开，已关闭的设置会保留。想手动查看，在设置中关闭「一直显示装备词条对照」，再按 F8 展开或收起。", "勾选的核心词条会带金色下划线。打开「装备 → 图标与颜色」，可查阅强效、精造和回火标记。", "手柄选择装备时，攻略卡跟随所选装备，不再受鼠标位置影响。背包装备和双卡对比的词缀识别也有改进。"],
+        en: ["Hover to see your target", "HongHUD adds a target card to the left of the two in-game cards. Compare your build’s recommendation, equipped item and inspected item side by side.", "Comparison opens automatically unless you previously disabled it. Turn off always-on comparison in Settings to toggle the card with F8.", "Gold underlines mark selected priority affixes. Open Gear → Icons and Colors for Greater Affix, Masterworking and Tempering symbols.", "On controller, the card follows the selected item independently of the mouse. Affix recognition is improved for inventory items and side-by-side comparisons."]
       },
       {
         image: "v009/weapons.png",
@@ -100,6 +100,7 @@ function renderHistory() {
   for (const story of selected.stories) {
     const [title, ...paragraphs] = story[currentLang];
     const figure = document.createElement("figure");
+    if (story.wide) figure.className = "wide";
     const caption = document.createElement("figcaption");
     const heading = document.createElement("h3");
     heading.textContent = title;
@@ -113,7 +114,7 @@ function renderHistory() {
     const link = document.createElement("a");
     link.href = "assets/" + story.image;
     const image = document.createElement("img");
-    image.alt = title;
+    image.alt = story.wide ? paragraphs[0] : title;
     image.loading = "lazy";
     image.src = link.href;
     const hint = document.createElement("span");
