@@ -2,6 +2,16 @@
 // Dates are the GitHub publication dates in UTC.
 const editions = [
   {
+    tag: "v0.0.10", date: "2026-12-22",
+    stories: [
+      {
+        image: "v009/import.png", illustration: true,
+        zh: ["打开攻略原文，保留所选方案", "点击「原页」或「原文」时，HongHUD 会用默认浏览器打开完整的攻略链接，保留链接中的方案参数。", "修复了部分带参数的链接会打开本地文件夹的问题。"],
+        en: ["Open the original guide with its variant intact", "Opening a guide’s source now sends the full link to your default browser, including any variant parameters in the URL.", "This fixes an issue where some links with query parameters opened a local folder."]
+      }
+    ]
+  },
+  {
     tag: "v0.0.9", date: "2026-12-20",
     stories: [
       {
