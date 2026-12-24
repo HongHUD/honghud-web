@@ -8,7 +8,7 @@ const I18N = {
     heroBadge: "HONGHUD  /  DIABLO IV",
     heroTitle: "洪哥暗黑4助手",
     heroDesc: "从五个平台导入攻略，在游戏里对照装备词条、调谐棱柱、技能等级和巅峰盘路线。",
-    downloadBtn: "下载 Windows 版",
+    downloadBtn: "GitHub 下载",
     quarkDownload: "夸克网盘下载",
     joinQQ: "加入 QQ 群",
     qrAlt: "QQ 扫码加入 HongHUD 玩家群",
@@ -68,7 +68,7 @@ const I18N = {
     heroBadge: "HONGHUD  /  WINDOWS",
     heroTitle: "Diablo IV Companion",
     heroDesc: "Import builds from five sites. Check affixes, prisms, skill ranks and Paragon paths in game.",
-    downloadBtn: "Download for Windows",
+    downloadBtn: "GitHub Download",
     quarkDownload: "Quark Drive",
     joinQQ: "Join QQ group",
     qrAlt: "Scan with QQ to join the HongHUD group",
@@ -121,11 +121,7 @@ const I18N = {
   }
 };
 
-let currentLang = (() => {
-  const saved = localStorage.getItem("honghud_lang");
-  if (saved === "zh" || saved === "en") return saved;
-  return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
-})();
+let currentLang = localStorage.getItem("honghud_lang") === "en" ? "en" : "zh";
 
 // undefined while loading, null if GitHub Releases must be opened directly.
 let latestRelease;
@@ -157,7 +153,6 @@ function renderReleaseInfo() {
   const dict = I18N[currentLang];
   const versionEl = document.getElementById("release-version");
   const downloadBtn = document.getElementById("download-btn");
-  const downloadLabel = document.getElementById("download-label");
 
   if (!latestRelease) {
     versionEl.textContent = latestRelease === undefined ? dict.releaseChecking : dict.releaseFallback;
@@ -167,7 +162,6 @@ function renderReleaseInfo() {
   const { version, sizeBytes, downloadUrl, checksumUrl, releaseUrl } = latestRelease;
   versionEl.textContent = `${latestRelease.fallback ? dict.stableLabel + " · " : dict.versionPrefix}${version} · ${(sizeBytes / 1048576).toFixed(1)} MiB`;
   downloadBtn.href = downloadUrl;
-  downloadLabel.textContent = dict.downloadBtn;
   const notes = document.getElementById("release-notes");
   const checksum = document.getElementById("release-checksum");
   notes.href = releaseUrl;
