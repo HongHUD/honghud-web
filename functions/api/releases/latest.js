@@ -4,11 +4,15 @@ const stable = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 // Public half of HongHUD-D4's UPDATE_PUBLIC_KEY, used by Sign-UpdateManifest.ps1.
 const publicKey = { kty: "RSA", e: "AQAB", n: "zemqlbOyM-UMknYKyCiYy05j8V-8iMC8Z1dHKAv2XN9Y6f-0mQf0aWjcLLVIO5a9YXIM_sG7RjS_A1kHIFeUge12vjX-ixMwdiLmIekWLNwN8WdpqadpvwZK2sD5TQEU0id_dBHQPNk8hZ_aSH58M4fr7JJTQN7lCAw-1hvH3aHDEZ9sEmX1liGKVi2vA426ehAhFT_O_wUKpi9wLu3EvPdAn07IOQ0sRI1-v90q-MPU75y-7obJAw_Qwv4lpDycqvYvFLW0IiYJ2nvt2XKiDql6Pn3oTprvUqO-Es60JLr9fOtifqbFeIKtDA8xCsiV9BGZrp0PfIqbUwqzs_qG5HjYFQkBpsk1r7XM0lgW8KJ7uKk1nFv9MPnURhIHgDnX3ib5ABCJVeDDuWN1dtIEPUcyrDhwei7Zc8zqrtuJCKbgNsq7rSi5_ncQgM-IFWVQ9nFpJ9SsyrxL7TLMu-fei9tVI5Q6hYnOt5yPlKZn68cze2XfyngI69AHvTWnODNN" };
 
-function release(version, sizeBytes, publishedAt = null) {
+function filename(version, legacy) {
+  return "HongHUD-D4-" + version + (legacy ? "-test" : "") + "-windows-x64.zip";
+}
+
+function release(version, sizeBytes, publishedAt = null, legacy = false) {
   if (!stable.test(version) || !Number.isSafeInteger(sizeBytes) || sizeBytes <= 0) {
     throw new Error("invalid-stable-package");
   }
-  const downloadUrl = releases + "/download/" + version + "/HongHUD-D4-" + version + "-test-windows-x64.zip";
+  const downloadUrl = releases + "/download/" + version + "/" + filename(version, legacy);
   return { version, sizeBytes, publishedAt, downloadUrl,
     checksumUrl: downloadUrl + ".sha256", releaseUrl: releases + "/tag/" + version };
 }
@@ -26,11 +30,13 @@ async function fromApi() {
   const info = await (await read(api, AbortSignal.timeout(2500))).json();
   if (info.draft !== false || info.prerelease !== false) throw new Error("not-published");
   const version = info.tag_name;
-  const name = "HongHUD-D4-" + version + "-test-windows-x64.zip";
+  const current = filename(version, false);
+  const legacy = !info.assets.some(a => a.name === current || a.name === current + ".sha256");
+  const name = filename(version, legacy);
   const uploaded = file => info.assets.find(a => a.name === file && a.state === "uploaded" && a.size > 0);
   const zip = uploaded(name);
   if (!zip || !uploaded(name + ".sha256")) throw new Error("incomplete-assets");
-  return release(version, zip.size, info.published_at);
+  return release(version, zip.size, info.published_at, legacy);
 }
 
 const decode = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
@@ -48,14 +54,19 @@ async function fromManifest() {
   }
   const { schema, version, size, sha256 } = JSON.parse(new TextDecoder().decode(bytes));
   if (schema !== 1 || !/^[0-9a-f]{64}$/.test(sha256)) throw new Error("invalid-manifest");
-  const item = release(version, size);
-  const [zip, checksum] = await Promise.all([
-    read(item.downloadUrl, signal, "HEAD"),
-    read(item.checksumUrl, signal),
-  ]);
-  const [hash, filename] = (await checksum.text()).trim().split(/\s+/);
+  let item = release(version, size);
+  let checksum;
+  try {
+    checksum = await read(item.checksumUrl, signal);
+  } catch (error) {
+    if (error.message !== "http-404") throw error;
+    item = release(version, size, null, true);
+    checksum = await read(item.checksumUrl, signal);
+  }
+  const zip = await read(item.downloadUrl, signal, "HEAD");
+  const [hash, assetName, extra] = (await checksum.text()).trim().split(/\s+/);
   if (Number(zip.headers.get("content-length")) !== size ||
-      hash.toLowerCase() !== sha256 || filename !== item.downloadUrl.split("/").pop()) {
+      hash.toLowerCase() !== sha256 || extra || assetName !== item.downloadUrl.split("/").pop()) {
     throw new Error("asset-mismatch");
   }
   return item;
