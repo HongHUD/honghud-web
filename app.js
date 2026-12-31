@@ -186,6 +186,7 @@ async function fetchLatestRelease() {
     nextCheck = Date.now() + (latestRelease && !latestRelease.fallback ? 120000 : 60000);
   }
   renderReleaseInfo();
+  if (latestRelease?.version && typeof syncHistory === "function") syncHistory(latestRelease.version);
 }
 
 document.getElementById("lang-toggle").addEventListener("click", () => {

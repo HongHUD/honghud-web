@@ -249,6 +249,11 @@ h1{font-size:clamp(30px,8vw,50px);margin:12px 0}
 #edition figure+figure{border-top:1px solid var(--line)}
 #edition h3{font-size:clamp(21px,2vw,28px);line-height:1.4}
 #edition p{color:#d1c6b6;margin-top:12px}
+#edition .release-copy{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:6%;padding:26px 0 8px;line-height:1.8;overflow-wrap:anywhere}
+#edition .release-copy h4{margin-top:20px;font-size:17px;color:#ffdcaa}
+#edition .release-copy p:first-child{margin-top:0}
+#edition .release-copy p{position:relative;padding-left:1.25em}
+#edition .release-copy p::before{content:"";position:absolute;left:2px;top:.76em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
 #edition figure a{display:grid;justify-items:center;gap:8px;cursor:zoom-in;font-size:13px}
 #edition img{display:block;max-width:100%;max-height:380px;box-shadow:0 8px 24px #0006}
 @media(max-width:1000px){
@@ -258,6 +263,7 @@ h1{font-size:clamp(30px,8vw,50px);margin:12px 0}
   #versions{grid-template-columns:repeat(3,1fr)}
   #versions a{padding:7px 0;font-size:14px}
   #edition figure{grid-template-columns:minmax(0,1fr);gap:20px}
+  #edition .release-copy{grid-template-columns:1fr;gap:16px}
   #edition header{font-size:13px}
   .sections{gap:6px;flex-wrap:wrap}
 }

@@ -28,8 +28,13 @@ async function read(url, signal, method = "GET") {
 
 async function fromApi() {
   const info = await (await read(api, AbortSignal.timeout(2500))).json();
+  return publishedRelease(info);
+}
+
+export function publishedRelease(info) {
   if (info.draft !== false || info.prerelease !== false) throw new Error("not-published");
   const version = info.tag_name;
+  if (typeof version !== "string" || !Array.isArray(info.assets)) throw new Error("invalid-stable-package");
   const current = filename(version, false);
   const legacy = !info.assets.some(a => a.name === current || a.name === current + ".sha256");
   const name = filename(version, legacy);

@@ -79,12 +79,53 @@ const editions = [
   }
 ];
 
+let timeline = editions;
+let refreshingHistory = false;
+let syncedRelease;
+
+// A curated edition replaces the text from its tag, without duplicating the version.
+function withAnnouncements(entries) {
+  const byTag = new Map(editions.map(item => [item.tag, item]));
+  for (const entry of entries) {
+    if (!/^v\d+\.\d+\.\d+$/.test(entry?.tag) || byTag.has(entry.tag) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(entry.date) || !Array.isArray(entry.zh) || !entry.zh.length ||
+      !entry.zh.every(text => typeof text === "string") ||
+      (entry.en && (!Array.isArray(entry.en) || !entry.en.every(text => typeof text === "string")))) continue;
+    byTag.set(entry.tag, { tag:entry.tag, date:entry.date, notes:{ zh:entry.zh, en:entry.en } });
+  }
+  return [...byTag.values()].sort((a,b) => b.date.localeCompare(a.date) ||
+    b.tag.localeCompare(a.tag, "en", {numeric:true}));
+}
+
+async function syncHistory(version) {
+  if (refreshingHistory || syncedRelease === version) return;
+  refreshingHistory = true;
+  try {
+    const response = await fetch("/api/releases/history", {signal:AbortSignal.timeout(7000)});
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!Array.isArray(data.entries)) return;
+    const next = withAnnouncements(data.entries);
+    if (!data.fallback && next.some(item => item.tag === version)) syncedRelease = version;
+    const waiting = !timeline.some(item => "#" + item.tag === location.hash);
+    timeline = next;
+    renderHistory();
+    if (waiting && next.some(item => "#" + item.tag === location.hash)) openEdition();
+  } catch {
+    // An unavailable history feed must not disable verified downloads or older stories.
+  } finally {
+    refreshingHistory = false;
+  }
+}
+
 function renderHistory() {
-  const selected = editions.find(item => "#" + item.tag === location.hash) || editions[0];
+  const selected = timeline.find(item => "#" + item.tag === location.hash) || timeline[0];
   const zh = currentLang === "zh";
   const nav = document.querySelector("#versions");
-  if (!nav.children.length) {
-    for (const { tag } of editions) {
+  if (nav.children.length !== timeline.length ||
+      timeline.some(({tag}, i) => nav.children[i]?.hash !== "#" + tag)) {
+    nav.replaceChildren();
+    for (const { tag } of timeline) {
       const choice = document.createElement("a");
       choice.href = "#" + tag;
       choice.textContent = tag;
@@ -107,6 +148,26 @@ function renderHistory() {
   source.rel = "noopener noreferrer";
   header.append(date, source);
   article.replaceChildren(header);
+  if (selected.notes) {
+    const body = document.createElement("section");
+    body.className = "release-copy";
+    const useEn = currentLang === "en" && selected.notes.en?.length;
+    const [title, ...paragraphs] = useEn ? selected.notes.en : selected.notes.zh;
+    body.lang = useEn ? "en" : "zh-CN";
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    body.append(heading);
+    const changes = document.createElement("div");
+    for (const line of paragraphs) {
+      const subtitle = /^#{3,6}\s+/.test(line);
+      const p = document.createElement(subtitle ? "h4" : "p");
+      p.textContent = line.replace(/^#{3,6}\s+/, "");
+      changes.append(p);
+    }
+    body.append(changes);
+    article.append(body);
+    return;
+  }
   for (const story of selected.stories) {
     const [title, ...paragraphs] = story[currentLang];
     const figure = document.createElement("figure");
@@ -137,7 +198,7 @@ function renderHistory() {
 }
 
 function openEdition() {
-  if (location.hash !== "#history" && !editions.some(item => "#" + item.tag === location.hash)) return;
+  if (location.hash !== "#history" && !timeline.some(item => "#" + item.tag === location.hash)) return;
   renderHistory();
   document.querySelector("#history").scrollIntoView();
 }

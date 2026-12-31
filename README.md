@@ -1,26 +1,16 @@
-# HongHUD Official Website
+# HongHUD website
 
-Bilingual landing page (简体中文 / English) for the HongHUD game HUD suite at https://honghud.app.
-
-## Cloudflare Pages deployment
-
-The production branch is `main` in `HongHUD/honghud-web`. Leave the build command empty and use the repository root as the output directory. Pages serves the static homepage and runs the function in `functions/api/releases/latest.js`.
+The site at [honghud.app](https://honghud.app) runs on Cloudflare Pages. Production tracks `main`. Use the repository root as the output directory with no build command. Run `node --test tests/*.test.mjs` with Node.js 24.
 
 ## Desktop releases
 
-The website follows the stable releases of `HongHUD/HongHUD-D4` without a website deployment. Publish a stable `vMAJOR.MINOR.PATCH` tag with the existing release workflow. It uploads `HongHUD-D4-<tag>-windows-x64.zip`, the matching `.zip.sha256` and the signed `latest.json`. The separate Quark Drive share is managed manually.
+Publish an annotated stable tag in [HongHUD-D4](https://github.com/HongHUD/HongHUD-D4/blob/main/docs/release-highlights.md). The website picks up the download and player announcement without a new website deployment.
 
-`GET /api/releases/latest` returns `version`, `publishedAt`, `sizeBytes`, `downloadUrl`, `checksumUrl` and `releaseUrl`. Inspect `X-Release-Source` and `X-Release-API` to diagnose a lookup.
+- [Latest download](functions/api/releases/latest.js) checks the GitHub release and matching ZIP and checksum names. It supports both current and historical names. If the REST lookup fails, it checks the signed updater manifest, ZIP length and checksum. When rotating the update key, update the public JWK and the signed fixture together.
+- [History](functions/api/releases/history.js) reads up to 50 recent releases. It accepts published stable versions with a complete package pair and extracts the announcement between the workflow markers. A heading `## English` adds an English edition. When it is absent, the original Chinese is shown. The old version-heading format remains readable.
+- Each edge refreshes on demand after two minutes. A failure can serve the last cached entry with `fallback: true` for up to 24 hours. Without a cache the endpoint returns 503. The static illustrated history and GitHub Releases link remain usable.
+- The Quark mirror uses the separate local sync command in the desktop release guide. A download version on the site does not certify the mirror.
 
-- `github-api` checks the published release and both uploaded assets. Deploy this endpoint before the first release using the new name. Historical releases keep their original `-test-windows-x64.zip` filenames. Both lookups require the ZIP and checksum to use the same naming convention.
-- `signed-manifest` works without the REST quota. It verifies the desktop updater signature on GitHub's latest release manifest, checks the ZIP length and compares the checksum file with the signed digest. The manifest does not carry the release date, so `publishedAt` is null on this path. If rotating the signing key, update the public JWK in the function and the signed test fixture together.
-- Each edge location refreshes after two minutes on the next request. Successful responses allow 30 seconds of browser caching. Visible tabs recheck every two minutes and retry failures after a minute.
-- If both lookups fail, an available last verified package from that edge (up to 24 hours old) is marked `fallback: true` and served without caching. With no verified package the API returns 503 and the website links to GitHub Releases. No version is pinned in the code.
+## Optional illustrations
 
-Run `node --test tests/releases.test.mjs` with Node.js 24. The fixture is the public signed manifest from v0.0.8.
-
-## Illustrated release history
-
-Link to `/#history` for the newest illustrated entry or use a tag such as `/#v0.0.9`. When preparing an illustrated update, prepend the tag, UTC publication date and bilingual stories to `editions` in `history.js`. Store public screenshots under `assets/`, check them for personal data and mark diagrams or examples from other versions with `illustration: true`. The history is curated separately from the automatic Windows download.
-
-Run `node --test tests/*.test.mjs` to check the release endpoint and history.
+Add a curated edition with a UTC publication date and bilingual stories in [history.js](history.js). It takes precedence over automatic text for the same tag. Check artwork for private details, keep public images under `assets/` and mark examples from other versions with `illustration: true`. Deep links use `/#history` or the tag as the URL fragment.
