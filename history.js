@@ -79,12 +79,83 @@ const editions = [
   }
 ];
 
+let timeline = editions;
+let announcements = [];
+let refreshingHistory = false;
+let nextHistoryCheck = 0;
+let lastHistorySuccess = 0;
+
+function stableVersion(tag) {
+  return typeof tag === "string" && /^v(?:0|[1-9]\d{0,4})(?:\.(?:0|[1-9]\d{0,4})){2}$/.test(tag) &&
+    tag.slice(1).split(".").every(n => Number(n) <= 65535);
+}
+
+function hasNotes(lines) {
+  return Array.isArray(lines) && lines.length > 0 && lines.every(s => typeof s === "string" && s.trim()) &&
+    /[\p{L}\p{N}]/u.test(lines[0]);
+}
+
+// Curated illustrations win. A verified download can arrive before its announcement.
+function withAnnouncements(entries, release) {
+  const byTag = new Map(editions.map(item => [item.tag, item]));
+  for (const entry of entries) {
+    if (!stableVersion(entry?.tag) || byTag.has(entry.tag) || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date) ||
+      !Number.isFinite(Date.parse(entry.date)) || !new Date(entry.date).toISOString().startsWith(entry.date) ||
+      !hasNotes(entry.zh) || (entry.en !== undefined && !hasNotes(entry.en))) continue;
+    byTag.set(entry.tag, { tag: entry.tag, date: entry.date, notes: { zh: entry.zh, en: entry.en } });
+  }
+  if (stableVersion(release?.version) && !byTag.has(release.version)) {
+    byTag.set(release.version, { tag: release.version, pending: true });
+  }
+  return [...byTag.values()].sort((a, b) => b.tag.localeCompare(a.tag, "en", { numeric: true }));
+}
+
+function updateTimeline() {
+  const next = withAnnouncements(announcements, latestRelease);
+  if (JSON.stringify(timeline) === JSON.stringify(next)) return;
+  const waiting = !timeline.some(item => "#" + item.tag === location.hash);
+  timeline = next;
+  renderHistory();
+  if (waiting && next.some(item => "#" + item.tag === location.hash)) {
+    document.querySelector("#history").scrollIntoView();
+  }
+}
+
+// Refresh independently of the download lookup, including edits to an existing release.
+async function syncHistory() {
+  const started = Date.now();
+  if (refreshingHistory || started < nextHistoryCheck) return;
+  refreshingHistory = true;
+  nextHistoryCheck = started + 60000;
+  try {
+    const response = await fetch("/api/releases/history", { signal: AbortSignal.timeout(7000) });
+    if (!response.ok) throw new Error("History unavailable");
+    const data = await response.json();
+    if (!Array.isArray(data.entries) || !data.entries.length) throw new Error("Invalid history");
+    if (!data.fallback) {
+      lastHistorySuccess = started;
+      nextHistoryCheck = started + 120000;
+    } else if (lastHistorySuccess && started - lastHistorySuccess < 86400000) return;
+    announcements = data.entries;
+    updateTimeline();
+  } catch {
+    if (announcements.length && started - lastHistorySuccess >= 86400000) {
+      announcements = [];
+      updateTimeline();
+    }
+  } finally {
+    refreshingHistory = false;
+  }
+}
+
 function renderHistory() {
-  const selected = editions.find(item => "#" + item.tag === location.hash) || editions[0];
+  const selected = timeline.find(item => "#" + item.tag === location.hash) || timeline[0];
   const zh = currentLang === "zh";
   const nav = document.querySelector("#versions");
-  if (!nav.children.length) {
-    for (const { tag } of editions) {
+  if (nav.children.length !== timeline.length ||
+      timeline.some(({tag}, i) => nav.children[i]?.hash !== "#" + tag)) {
+    nav.replaceChildren();
+    for (const { tag } of timeline) {
       const choice = document.createElement("a");
       choice.href = "#" + tag;
       choice.textContent = tag;
@@ -92,14 +163,19 @@ function renderHistory() {
     }
   }
   for (const choice of nav.children) {
-    choice.setAttribute("aria-current", String(choice.hash === "#" + selected.tag));
+    const active = choice.hash === "#" + selected.tag;
+    choice.setAttribute("aria-current", String(active));
+    if (active && (choice.offsetTop < nav.scrollTop ||
+        choice.offsetTop + choice.offsetHeight > nav.scrollTop + nav.clientHeight)) {
+      nav.scrollTop = choice.offsetTop;
+    }
   }
 
   const article = document.querySelector("#edition");
   const header = document.createElement("header");
-  const date = document.createElement("time");
-  date.dateTime = selected.date;
-  date.textContent = selected.tag + "   /   " + selected.date;
+  const date = document.createElement(selected.date ? "time" : "span");
+  if (selected.date) date.dateTime = selected.date;
+  date.textContent = selected.date ? selected.tag + "   /   " + selected.date : selected.tag;
   const source = document.createElement("a");
   source.href = "https://github.com/HongHUD/HongHUD-D4/releases/tag/" + selected.tag;
   source.textContent = zh ? "完整公告与下载 ↗" : "Release & files ↗";
@@ -107,6 +183,33 @@ function renderHistory() {
   source.rel = "noopener noreferrer";
   header.append(date, source);
   article.replaceChildren(header);
+  if (selected.pending) {
+    const message = document.createElement("p");
+    message.textContent = zh ? "本站暂未载入此版本的更新说明，可在 GitHub 查看完整公告。" :
+      "These release notes are not available here yet. See the full announcement on GitHub.";
+    article.append(message);
+    return;
+  }
+  if (selected.notes) {
+    const body = document.createElement("section");
+    body.className = "release-copy";
+    const useEn = currentLang === "en" && selected.notes.en?.length;
+    const [title, ...paragraphs] = useEn ? selected.notes.en : selected.notes.zh;
+    body.lang = useEn ? "en" : "zh-CN";
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    body.append(heading);
+    const changes = document.createElement("div");
+    for (const line of paragraphs) {
+      const subtitle = /^#{3,6}\s+/.test(line);
+      const p = document.createElement(subtitle ? "h4" : "p");
+      p.textContent = line.replace(/^#{3,6}\s+/, "");
+      changes.append(p);
+    }
+    body.append(changes);
+    article.append(body);
+    return;
+  }
   for (const story of selected.stories) {
     const [title, ...paragraphs] = story[currentLang];
     const figure = document.createElement("figure");
@@ -137,7 +240,7 @@ function renderHistory() {
 }
 
 function openEdition() {
-  if (location.hash !== "#history" && !editions.some(item => "#" + item.tag === location.hash)) return;
+  if (location.hash !== "#history" && !timeline.some(item => "#" + item.tag === location.hash)) return;
   renderHistory();
   document.querySelector("#history").scrollIntoView();
 }
