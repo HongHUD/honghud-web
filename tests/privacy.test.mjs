@@ -31,3 +31,15 @@ test("both languages cover the desktop controls, recipient, retention and contac
     assert.match(text, lang === "zh" ? /亚太地区/ : /Asia Pacific/);
   }
 });
+
+test("the privacy notice blocks scripts and automatic analytics injection on Cloudflare Pages", () => {
+  const rules = read("_headers").replaceAll("\r\n", "\n").trim().split(/\n(?=\/)/);
+  for (const path of ["/privacy", "/privacy.html"]) {
+    const rule = rules.find(block => block.startsWith(path + "\n"));
+    assert.ok(rule, path);
+    assert.match(rule, /Cache-Control: .*no-transform/);
+    assert.match(rule, /Content-Security-Policy: default-src 'none'/);
+    assert.doesNotMatch(rule, /script-src|connect-src/);
+    assert.match(rule, /Referrer-Policy: no-referrer/);
+  }
+});
