@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { entry, onRequestGet } from '../functions/api/releases/history.js';
+import { entry, onRequestGet, signedEntry } from '../functions/api/releases/history.js';
 
 const script = readFileSync(new URL('../history.js', import.meta.url), 'utf8');
+const signed = JSON.parse(readFileSync(new URL('v011-manifest.json', import.meta.url)));
+const archive = JSON.parse(atob(signed.payload));
 const tag = 'v2.5.1';
 const name = 'HongHUD-D4-' + tag + '-windows-x64.zip';
 const release = {
@@ -130,4 +132,98 @@ test('an open page gets history without a download, refreshes edited notes and r
   now += 86400000;
   await page.syncHistory();
   assert.equal(page.first(), page.editions[0]);
+});
+
+test('signed announcements use the same bilingual publication rules and strict UTF-8 limits', () => {
+  const encode = text => Buffer.from(text).toString('base64');
+  const notes = '## 攻略更新\n- **装备**已更新\n## English\n## Guide update\n- Gear updated';
+  const manifest = {version:tag, announcementDate:'2026-12-28', announcementBase64:encode(notes)};
+  assert.deepEqual(signedEntry(manifest), entry(release));
+  const decode = text => signedEntry({...manifest, announcementBase64:encode(text)});
+  assert.equal(decode('A'.repeat(16384)).zh[0].length, 16384);
+  assert.deepEqual(decode(notes.replaceAll('\n','\r\n')),entry(release));
+  for (const bad of ['A'.repeat(16385), 'Title\n', '\uFEFF标题', 'Title\r\n', '<img src="x">',
+    'Title\n## English', 'Title\n<!-- hidden -->', 'Title\n.local/notes.md']) assert.equal(decode(bad), null);
+  for (const change of [{announcementDate:undefined}, {announcementDate:'2026-02-30'},
+    {announcementBase64:undefined}, {announcementBase64:'not base64'}, {announcementBase64:'/1RpdGxl'}]) {
+    assert.equal(signedEntry({...manifest,...change}), null);
+  }
+  assert.equal(signedEntry({...archive,sha256:'0'.repeat(64)}), null);
+  assert.equal(signedEntry({...archive,version:'v0.0.12'}), null);
+});
+
+function limitedApi(t) {
+  let cached;
+  const pending = [];
+  globalThis.caches = {default:{match:async()=>cached?.clone(),put:async(_,value)=>{ cached=value; }}};
+  t.after(()=>{ delete globalThis.caches; });
+  const config = {signed, size:archive.size, hash:archive.sha256, rest:null};
+  const zip = 'HongHUD-D4-' + archive.version + '-windows-x64.zip';
+  const base = 'https://github.com/HongHUD/HongHUD-D4/releases/';
+  config.requests = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.startsWith('https://api.github.com/')) {
+      return config.rest ? Response.json(config.rest) : new Response(null,{status:429});
+    }
+    if (url === base+'latest/download/latest.json') return Response.json(config.signed);
+    const asset = base+'download/'+archive.version+'/'+zip;
+    if (url === asset+'.sha256') return new Response(config.hash+'  '+zip);
+    if (url === asset && options.method === 'HEAD') return new Response(null,{headers:{'content-length':config.size}});
+    throw Error('unexpected asset');
+  });
+  config.lookup = async () => {
+    const response = await onRequestGet({
+      request:new Request('https://example.invalid/api/releases/history'), waitUntil:p=>pending.push(p),
+    });
+    await Promise.all(pending);
+    return response;
+  };
+  return config;
+}
+
+test('REST quota exhaustion still yields the reviewed v0.0.11 announcement on a cold edge', async t => {
+  const api = limitedApi(t);
+  const response = await api.lookup();
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('x-release-api'),'rate-limited');
+  assert.equal(response.headers.get('x-release-source'),'signed-archive');
+  const data = await response.json();
+  assert.equal(data.fallback,false);
+  assert.equal(data.entries[0].tag,archive.version);
+  assert.equal(data.entries[0].date,'2026-12-27');
+  assert.equal(data.entries[0].zh[0],'装备攻略卡与巅峰盘指引');
+  assert.equal(data.entries[0].zh.length,7);
+  assert.deepEqual(await (await api.lookup()).json(),data);
+  assert.equal(api.requests.mock.callCount(),4);
+});
+
+test('the archive is not a substitute for a valid signature, matching checksum or ZIP length', async t => {
+  const api = limitedApi(t);
+  api.signed = {...signed,signature:'AAAA'};
+  assert.equal((await api.lookup()).status,503);
+  api.signed = signed;
+  api.hash = '0'.repeat(64);
+  assert.equal((await api.lookup()).status,503);
+  api.hash = archive.sha256;
+  api.size++;
+  assert.equal((await api.lookup()).status,503);
+});
+
+test('a new signed lookup preserves old REST entries without extending their lifetime', async t => {
+  let now = Date.now();
+  t.mock.method(Date,'now',()=>now);
+  const api = limitedApi(t);
+  const earlier = {...release,tag_name:'v0.0.9',assets:release.assets.map(a=>({...a,name:a.name.replace(tag,'v0.0.9')}))};
+  api.rest = [earlier];
+  assert.equal((await api.lookup()).headers.get('x-release-source'),'github-api');
+  now += 120000;
+  api.rest = null;
+  const updated = await (await api.lookup()).json();
+  assert.equal(updated.fallback,false);
+  assert.deepEqual(updated.entries.map(row=>row.tag),[archive.version,earlier.tag_name]);
+  now += 86400000-120000;
+  const expired = await (await api.lookup()).json();
+  assert.deepEqual(expired.entries.map(row=>row.tag),[archive.version]);
+  now += 120000;
+  api.rest = [release];
+  assert.deepEqual((await (await api.lookup()).json()).entries,[entry(release)]);
 });

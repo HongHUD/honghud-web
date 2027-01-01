@@ -18,17 +18,22 @@ function release(version, sizeBytes, publishedAt = null, legacy = false) {
     checksumUrl: downloadUrl + ".sha256", releaseUrl: releases + "/tag/" + version };
 }
 
-async function read(url, signal, method = "GET") {
+export async function readRelease(url, signal, method = "GET") {
   const response = await fetch(url, { method, signal, headers: { "User-Agent": "HongHUD-Website" } });
   if (!response.ok) {
-    const limited = response.headers.get("x-ratelimit-remaining") === "0";
+    const limited = response.status === 429 || response.headers.get("x-ratelimit-remaining") === "0";
     throw new Error(limited ? "rate-limited" : "http-" + response.status);
   }
   return response;
 }
 
+export function lookupStatus(error) {
+  return /^(rate-limited|http-\d{3}|incomplete-assets|not-published|invalid-stable-package)$/.test(error.message)
+    ? error.message : "unavailable";
+}
+
 async function fromApi() {
-  const info = await (await read(api, AbortSignal.timeout(2500))).json();
+  const info = await (await readRelease(api, AbortSignal.timeout(2500))).json();
   return publishedRelease(info);
 }
 
@@ -54,34 +59,37 @@ export function publishedRelease(info) {
 const decode = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
 
 // GitHub's release download path works independently of the REST quota.
-async function fromManifest() {
-  const signal = AbortSignal.timeout(6000);
-  const response = await read(releases + "/latest/download/latest.json", signal);
-  const { payload, signature } = await response.json();
+export async function verifiedManifest(signal = AbortSignal.timeout(6000)) {
+  const response = await readRelease(releases + "/latest/download/latest.json", signal);
+  const envelope = await response.arrayBuffer();
+  if (envelope.byteLength > 32768) throw new Error("invalid-manifest");
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  const { payload, signature } = JSON.parse(decoder.decode(envelope));
   const bytes = decode(payload);
   const algorithm = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };
   const key = await crypto.subtle.importKey("jwk", publicKey, algorithm, false, ["verify"]);
   if (!await crypto.subtle.verify(algorithm, key, decode(signature), bytes)) {
     throw new Error("bad-signature");
   }
-  const { schema, version, size, sha256 } = JSON.parse(new TextDecoder().decode(bytes));
-  if (schema !== 1 || !/^[0-9a-f]{64}$/.test(sha256)) throw new Error("invalid-manifest");
+  const manifest = JSON.parse(decoder.decode(bytes));
+  const { schema, version, size, sha256 } = manifest;
+  if (schema !== 1 || typeof sha256 !== "string" || !/^[0-9a-f]{64}$/.test(sha256)) throw new Error("invalid-manifest");
   let item = release(version, size);
   let checksum;
   try {
-    checksum = await read(item.checksumUrl, signal);
+    checksum = await readRelease(item.checksumUrl, signal);
   } catch (error) {
     if (error.message !== "http-404") throw error;
     item = release(version, size, null, true);
-    checksum = await read(item.checksumUrl, signal);
+    checksum = await readRelease(item.checksumUrl, signal);
   }
-  const zip = await read(item.downloadUrl, signal, "HEAD");
+  const zip = await readRelease(item.downloadUrl, signal, "HEAD");
   const [hash, assetName, extra] = (await checksum.text()).trim().split(/\s+/);
   if (Number(zip.headers.get("content-length")) !== size ||
       hash.toLowerCase() !== sha256 || extra || assetName !== item.downloadUrl.split("/").pop()) {
     throw new Error("asset-mismatch");
   }
-  return item;
+  return { item, manifest };
 }
 
 // Both endpoints refresh after two minutes. Check timestamps explicitly so
@@ -127,11 +135,10 @@ export async function onRequestGet({ request, waitUntil }) {
   try {
     item = await fromApi();
   } catch (error) {
-    apiStatus = /^(rate-limited|http-\d{3}|incomplete-assets|not-published|invalid-stable-package)$/.test(error.message)
-      ? error.message : "unavailable";
+    apiStatus = lookupStatus(error);
     source = "signed-manifest";
     try {
-      item = await fromManifest();
+      item = (await verifiedManifest()).item;
     } catch (failure) {
       console.warn("Release lookup failed", apiStatus, failure.message);
       if (previous?.item) return respond(previous.item, "last-verified", apiStatus, true);
