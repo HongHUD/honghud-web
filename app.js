@@ -2,6 +2,8 @@ const I18N = {
   zh: {
     start: "使用指南", players: "玩家交流群", overview: "助手主界面",
     privacy: "使用系统 WebView2，画面捕获与文字识别在本机完成。不读取游戏内存，不注入进程。",
+    reporting: "便携版自 v0.0.13 起默认发送使用与运行质量统计，可在设置中关闭。",
+    privacyLink: "隐私政策",
     title: "洪哥暗黑4助手 · HongHUD",
     toggle: "EN",
     brandSub: "洪哥游戏浮层助手",
@@ -62,6 +64,8 @@ const I18N = {
   en: {
     start: "Guide", players: "Community", overview: "App overview",
     privacy: "Uses WebView2, screen capture and local OCR. No game memory access or code injection.",
+    reporting: "Starting with v0.0.13, the portable app sends usage and performance statistics by default. You can turn this off in Settings.",
+    privacyLink: "Privacy policy",
     title: "HongHUD · Diablo IV Companion",
     toggle: "中文",
     brandSub: "Native Game HUD Suite",
@@ -155,6 +159,9 @@ function renderLang() {
 
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
     el.alt = dict[el.dataset.i18nAlt];
+  });
+  document.querySelectorAll('[data-i18n="privacyLink"]').forEach((link) => {
+    link.href = currentLang === "en" ? "/privacy#en" : "/privacy";
   });
   copyButton.title = dict.copyNumber;
   copyButton.setAttribute("aria-label", dict.copyNumber + " 1131417519");
