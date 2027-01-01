@@ -35,11 +35,11 @@ const I18N = {
     step3Title: "切回游戏查看高亮",
     step3Desc: "悬停装备默认展开攻略目标。关闭自动展开后按 <kbd>F8</kbd> 对照。<kbd>Alt</kbd> 切换同部位目标，<kbd>F9</kbd> 开关高亮。",
     footerNotice: "仅限官方免费渠道发布，未经授权禁止商业倒卖",
-    versionPrefix: "最新版本：",
+    versionPrefix: "GitHub 最新版 ",
     galleryLink: "功能实拍",
     galleryTitle: "功能实拍",
     galleryHint: "点击图片放大",
-    stableLabel: "已核验版本",
+    stableLabel: "已核验的 GitHub 版本",
     closePhoto: "关闭", fit: "全图", zoom: "放大",
     overviewAlt: "野蛮人配装总览，包含攻略库、世界 Boss 倒计时、装备、护身符和技能栏",
     shotGear: "八职业配装总览",
@@ -95,11 +95,11 @@ const I18N = {
     step3Title: "Switch Back to the Game",
     step3Desc: "Hover to see your target. If automatic comparison is off, press <kbd>F8</kbd>. Use <kbd>Alt</kbd> to cycle targets and <kbd>F9</kbd> to toggle highlights.",
     footerNotice: "Official free releases only. Unauthorized commercial resale prohibited.",
-    versionPrefix: "Latest: ",
+    versionPrefix: "Latest on GitHub: ",
     galleryLink: "Screenshots",
     galleryTitle: "See it in action",
     galleryHint: "Select an image to enlarge",
-    stableLabel: "Verified build",
+    stableLabel: "Last verified GitHub build",
     closePhoto: "Close", fit: "Fit", zoom: "Zoom",
     overviewAlt: "Barbarian overview with build library, World Boss timer, gear, Talisman and skill bar",
     shotGear: "Eight class themes",
@@ -121,10 +121,24 @@ const I18N = {
   }
 };
 
-let currentLang = localStorage.getItem("honghud_lang") === "en" ? "en" : "zh";
+let currentLang = "zh";
+try {
+  if (localStorage.getItem("honghud_lang") === "en") currentLang = "en";
+} catch {
+  // Private browsing can disable storage without disabling the release feed.
+}
 
 // undefined while loading, null if GitHub Releases must be opened directly.
 let latestRelease;
+let lastVerified = 0;
+const releasesUrl = "https://github.com/HongHUD/HongHUD-D4/releases";
+
+function validDownload(item) {
+  if (!stableVersion(item?.version) || !Number.isSafeInteger(item.sizeBytes) || item.sizeBytes <= 0) return false;
+  const zip = releasesUrl + "/download/" + item.version + "/HongHUD-D4-" + item.version;
+  return [zip + "-windows-x64.zip", zip + "-test-windows-x64.zip"].includes(item.downloadUrl) &&
+    item.checksumUrl === item.downloadUrl + ".sha256" && item.releaseUrl === releasesUrl + "/tag/" + item.version;
+}
 
 function renderLang() {
   const dict = I18N[currentLang];
@@ -153,8 +167,14 @@ function renderReleaseInfo() {
   const dict = I18N[currentLang];
   const versionEl = document.getElementById("release-version");
   const downloadBtn = document.getElementById("download-btn");
+  const notes = document.getElementById("release-notes");
+  const checksum = document.getElementById("release-checksum");
 
   if (!latestRelease) {
+    downloadBtn.href = releasesUrl + "/latest";
+    notes.hidden = checksum.hidden = true;
+    notes.removeAttribute("href");
+    checksum.removeAttribute("href");
     versionEl.textContent = latestRelease === undefined ? dict.releaseChecking : dict.releaseFallback;
     return;
   }
@@ -162,8 +182,6 @@ function renderReleaseInfo() {
   const { version, sizeBytes, downloadUrl, checksumUrl, releaseUrl } = latestRelease;
   versionEl.textContent = `${latestRelease.fallback ? dict.stableLabel + " · " : dict.versionPrefix}${version} · ${(sizeBytes / 1048576).toFixed(1)} MiB`;
   downloadBtn.href = downloadUrl;
-  const notes = document.getElementById("release-notes");
-  const checksum = document.getElementById("release-checksum");
   notes.href = releaseUrl;
   checksum.href = checksumUrl;
   notes.hidden = checksum.hidden = false;
@@ -173,25 +191,30 @@ let checkingRelease = false;
 let nextCheck = 0;
 
 async function fetchLatestRelease() {
-  if (checkingRelease || Date.now() < nextCheck) return;
+  const started = Date.now();
+  if (checkingRelease || started < nextCheck) return;
   checkingRelease = true;
   try {
     const res = await fetch("/api/releases/latest", { signal: AbortSignal.timeout(10000) });
     if (!res.ok) throw new Error("Release unavailable");
-    latestRelease = await res.json();
+    const item = await res.json();
+    if (!validDownload(item)) throw new Error("Invalid download links");
+    latestRelease = item;
+    lastVerified = item.fallback ? 0 : started;
   } catch {
-    latestRelease = latestRelease ? { ...latestRelease, fallback: true } : null;
+    latestRelease = latestRelease && lastVerified && started - lastVerified < 86400000
+      ? { ...latestRelease, fallback: true } : null;
   } finally {
     checkingRelease = false;
-    nextCheck = Date.now() + (latestRelease && !latestRelease.fallback ? 120000 : 60000);
+    nextCheck = started + (latestRelease && !latestRelease.fallback ? 120000 : 60000);
   }
   renderReleaseInfo();
-  if (latestRelease?.version && typeof syncHistory === "function") syncHistory(latestRelease.version);
+  updateTimeline();
 }
 
 document.getElementById("lang-toggle").addEventListener("click", () => {
   currentLang = currentLang === "zh" ? "en" : "zh";
-  localStorage.setItem("honghud_lang", currentLang);
+  try { localStorage.setItem("honghud_lang", currentLang); } catch { /* Keep this tab's choice. */ }
   renderLang();
 });
 
@@ -217,10 +240,12 @@ copyButton.addEventListener("click", async () => {
 });
 
 renderLang();
-fetchLatestRelease();
 function refreshVisiblePage() {
-  if (!document.hidden) fetchLatestRelease();
+  if (document.hidden) return;
+  fetchLatestRelease();
+  syncHistory();
 }
+refreshVisiblePage();
 document.addEventListener("visibilitychange", refreshVisiblePage);
 window.addEventListener("pageshow", refreshVisiblePage);
 setInterval(refreshVisiblePage, 60000);

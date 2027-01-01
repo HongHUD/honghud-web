@@ -9,7 +9,7 @@ const filename = (version, legacy = false) => "HongHUD-D4-" + version + (legacy 
 
 function setup(t) {
   let stored;
-  const fixture = { version: "v0.0.8", limited: false, manifest: signed, size: payload.size, hash: payload.sha256 };
+  const fixture = { version: "v0.0.8", publishedAt: "2026-12-18T01:02:32Z", limited: false, manifest: signed, size: payload.size, hash: payload.sha256 };
   globalThis.caches = { default: {
     match: async () => stored?.clone(),
     put: async (_, response) => { stored = response; },
@@ -19,7 +19,7 @@ function setup(t) {
     if (url.startsWith("https://api.github.com/")) {
       if (fixture.limited) return new Response(null, { status: 403, headers: {"x-ratelimit-remaining":"0"} });
       return Response.json({
-        tag_name: fixture.version, draft: false, prerelease: !!fixture.prerelease,
+        tag_name: fixture.version, published_at: fixture.publishedAt, draft: false, prerelease: !!fixture.prerelease,
         assets: fixture.assets ?? (fixture.partial ? [""] : ["", ".sha256"]).map(ext =>
           ({name: filename(fixture.version, fixture.legacy) + ext, size: fixture.size, state: "uploaded"})),
       });
@@ -134,6 +134,8 @@ for (const [name, overrides] of Object.entries({
   "incorrect checksum": {limited: true, hash: "0".repeat(64)},
   "incomplete upload": {partial: true, offline: true},
   "pre-release": {prerelease: true, offline: true},
+  "unpublished record": {publishedAt: null, offline: true},
+  "invalid publication day": {publishedAt: "2026-02-30T00:00:00Z", offline: true},
   "unstable tag": {version: "v0.0.9-rc", offline: true},
 })) {
   test(name + " never exposes an unverified package on a cold cache", async t => {
@@ -143,3 +145,32 @@ for (const [name, overrides] of Object.entries({
     assert.equal(data.downloadUrl, undefined);
   });
 }
+
+test("an expired package cannot outlive the 24-hour outage limit", async t => {
+  const f = setup(t);
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  assert.equal((await lookup()).response.status, 200);
+  f.limited = f.offline = true;
+  now += 86399999;
+  assert.equal((await lookup()).data.fallback, true);
+  now++;
+  const { response, data } = await lookup();
+  assert.equal(response.status, 503);
+  assert.equal(data.downloadUrl, undefined);
+});
+
+test("only valid Windows version components and positive integer asset sizes qualify", async t => {
+  const f = setup(t);
+  f.offline = true;
+  for (const version of ["v0.0.65536", "v01.0.1", "v1.2.3+build"]) {
+    f.version = version;
+    assert.equal((await lookup()).response.status, 503);
+  }
+  f.version = "v65535.0.1";
+  f.assets = [{name: filename(f.version), size: f.size, state: "uploaded"},
+    {name: filename(f.version) + ".sha256", size: "123", state: "uploaded"}];
+  assert.equal((await lookup()).response.status, 503);
+  f.assets[1].size = 123;
+  assert.equal((await lookup()).data.version, f.version);
+});

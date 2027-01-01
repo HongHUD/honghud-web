@@ -4,6 +4,7 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { entry, onRequestGet } from '../functions/api/releases/history.js';
 
+const script = readFileSync(new URL('../history.js', import.meta.url), 'utf8');
 const tag = 'v2.5.1';
 const name = 'HongHUD-D4-' + tag + '-windows-x64.zip';
 const release = {
@@ -23,7 +24,6 @@ test('only the annotated section of a complete stable release becomes a public a
 });
 
 test('illustrated stories take precedence over the feed, with one link per tag',()=>{
-  const script=readFileSync(new URL('../history.js',import.meta.url),'utf8');
   const {withAnnouncements,editions}=runInNewContext(script+'\n;({withAnnouncements,editions})',{window:{addEventListener(){}}});
   const current=entry(release);
   const timeline=withAnnouncements([current,current,{...current,tag:editions[0].tag},{tag:'bad',zh:['spoof']}]);
@@ -34,6 +34,8 @@ test('illustrated stories take precedence over the feed, with one link per tag',
 
 test('a cached history remains readable on a GitHub outage, with no additional API requests while fresh',async t=>{
   let saved;
+  let now=Date.now();
+  t.mock.method(Date,'now',()=>now);
   const pending=[];
   globalThis.caches={default:{match:async()=>saved?.clone(),put:async(key,value)=>{saved=value;}}};
   t.after(()=>{delete globalThis.caches;});
@@ -45,8 +47,87 @@ test('a cached history remains readable on a GitHub outage, with no additional A
   online=false;
   assert.equal((await (await onRequestGet(ctx)).json()).fallback,false);
   assert.equal(upstream.mock.callCount(),1);
-  saved=Response.json({checked:1,entries:[entry(release)]});
-  assert.equal((await (await onRequestGet(ctx)).json()).fallback,true);
+  now+=120000;
+  const stale=await onRequestGet(ctx);
+  assert.equal((await stale.json()).fallback,true);
+  assert.equal(stale.headers.get('cache-control'),'no-store');
+  now+=86400000-120000;
+  assert.equal((await onRequestGet(ctx)).status,503);
+  saved=Response.json({checked:now+1000,entries:[entry(release)]});
+  assert.equal((await onRequestGet(ctx)).status,503);
   saved=undefined;
   assert.equal((await onRequestGet(ctx)).status,503);
+});
+
+const announcement = text => entry({
+  ...release, body:'<!-- honghud:begin -->\n'+text+'\n<!-- honghud:end -->'
+});
+
+test('all changes and compatibility reminders survive even in long bilingual announcements', () => {
+  const details = Array.from({length:20}, (_, i) => '变化 '+i);
+  const longLine = '长'.repeat(521);
+  const zh = ['标题', ...details, longLine, '### 兼容性', '需要重新启动'];
+  const en = ['Title', 'Restart the app'];
+  const result = announcement([...zh, '## English', ...en].join('\r\n'));
+  assert.deepEqual(result.zh, zh);
+  assert.deepEqual(result.en, en);
+  assert.equal(announcement('A'.repeat(16384)).zh[0].length, 16384);
+  assert.equal(announcement('长'.repeat(6000)), null);
+  assert.equal(announcement('### A title').zh[0], 'A title');
+});
+
+test('invisible titles, ambiguous sections and content rejected by the publisher never become notes', () => {
+  for (const text of ['---\nFirst change', '[](https://example.invalid)\nFirst change',
+    '## English\nTitle', '标题\n## English', '标题\n## English\nOne\n## english\nTwo',
+    '标题\n![image](https://example.invalid)', 'Title\n<img src="x">', 'Title\n<!-- hidden -->',
+    'Title\nfile:///private', 'Title\n.local/notes.md']) {
+    assert.equal(announcement(text), null, text);
+  }
+  for (const published_at of ['2026-02-29T00:00:00Z','2026-12-27',null,0]) {
+    assert.equal(entry({...release,published_at}),null);
+  }
+});
+
+test('a verified download without a story leads back to GitHub and a newer feed takes precedence', () => {
+  const {withAnnouncements,editions}=runInNewContext(script+'\n;({withAnnouncements,editions})',{window:{addEventListener(){}}});
+  const row=entry(release);
+  const pending=withAnnouncements([], {version:tag});
+  assert.equal(pending[0].pending,true);
+  assert.equal(pending[0].tag,tag);
+  assert.equal(pending[0].date,undefined);
+  assert.equal(withAnnouncements([row],{version:tag})[0].notes.zh,row.zh);
+  assert.equal(withAnnouncements([row],{version:editions[0].tag})[0].tag,tag);
+  assert.equal(withAnnouncements([],{version:editions[0].tag})[0],editions[0]);
+  for (const bad of [{date:'2026-02-31'},{tag:'v2.5.01'},{tag:'v2.5.65536'},{zh:[' ']},{en:[]}]) {
+    assert.equal(withAnnouncements([{...row,...bad}]).length,editions.length);
+  }
+});
+
+test('an open page gets history without a download, refreshes edited notes and retains manual editions', async () => {
+  let now = Date.now();
+  let feed = {entries:[entry(release)], fallback:false};
+  const context = {
+    window: {addEventListener() {}}, location: {hash:'#history'},
+    Date: class extends Date { static now() { return now; } },
+    latestRelease: null, AbortSignal,
+    fetch: async () => feed ? Response.json(feed) : new Response(null, {status:503}),
+  };
+  const page = runInNewContext(script + '\nrenderHistory=()=>{}; ({syncHistory, first:()=>timeline[0], editions})', context);
+  await page.syncHistory();
+  assert.equal(page.first().tag, tag);
+  feed = {entries:[{...entry(release),zh:['修订标题']}], fallback:false};
+  now += 60000;
+  await page.syncHistory();
+  assert.equal(page.first().notes.zh[0], '攻略更新');
+  now += 60000;
+  await page.syncHistory();
+  assert.equal(page.first().notes.zh[0], '修订标题');
+  feed = {entries:[entry(release)], fallback:true};
+  now += 120000;
+  await page.syncHistory();
+  assert.equal(page.first().notes.zh[0], '修订标题');
+  feed = null;
+  now += 86400000;
+  await page.syncHistory();
+  assert.equal(page.first(), page.editions[0]);
 });
